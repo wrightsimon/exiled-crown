@@ -1,0 +1,235 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+// Starting from the Map's Exit Plane,
+// Place planes/rooms for each Entry Point tag
+public class MapBuilder : MonoBehaviour
+{
+    [SerializeField] int minPlaneNo = 8;
+    [SerializeField] int maxPlaneNo = 64;
+    int currentPlaneCt = 0;
+    [SerializeField] GameObject[] exitPlanes;
+    GameObject exitPlane;
+    [SerializeField] GameObject[] possiblePlanes;
+    [SerializeField] GameObject[] northEntryPlanes;
+    [SerializeField] GameObject[] eastEntryPlanes;
+    [SerializeField] GameObject[] southEntryPlanes;
+    [SerializeField] GameObject[] westEntryPlanes;
+    
+    [SerializeField] GameObject[] northMapEntryPlanes;
+    [SerializeField] GameObject[] eastMapEntryPlanes;
+    [SerializeField] GameObject[] southMapEntryPlanes;
+    [SerializeField] GameObject[] westMapEntryPlanes;
+
+    [SerializeField] GameObject wall;
+    List<Transform> entryPoints = new List<Transform>();
+    
+    bool shouldStopSpawning = false;
+    bool shouldSpawnEntry = false;
+    bool entrySpawned = false;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        exitPlane = exitPlanes[Random.Range(0, exitPlanes.Length-1)];
+        Object.Instantiate(exitPlane, this.gameObject.transform);
+
+        if (exitPlane != null)
+        {   
+            // Start by getting all the entry points already in the map
+            GameObject[] entries = GameObject.FindGameObjectsWithTag("Entry Point");
+            foreach (GameObject ep in entries)
+            {
+                entryPoints.Add(ep.transform);
+                //Debug.Log("Adding " + ep.name + " to entries");
+            }
+
+            // then, for each entry point in the scene, spawn a plane
+            for (int i = 0; i < entryPoints.Count; i++)
+            {
+                Transform ep = entryPoints[i];
+                Vector3 entryPosition = ep.position;
+                //Debug.Log("Now working on " + ep.gameObject.name + entryPosition);
+                Vector3 spawnPos = Vector3.zero;
+                GameObject chosenPlane = null;
+                
+                // check if we should try to spawn map entry
+                if (currentPlaneCt >= minPlaneNo && !entrySpawned)
+                {
+                    // create a chance of adding a map entry point
+                    // or if this is the last remainining entry point
+                    int r = Random.Range(0, currentPlaneCt);
+                    if (r >= minPlaneNo || i == entryPoints.Count-1)
+                    {
+                        shouldSpawnEntry = true;
+                    } 
+                }
+
+                // check if we should stop trying to spawn planes
+                if (currentPlaneCt >= maxPlaneNo && entrySpawned)
+                {
+                    shouldStopSpawning = true;
+                }
+
+                // first check name of current entry point
+                // then choose a random plane from the applicable lists
+                if (ep.gameObject.name == "North Entry") 
+                { 
+                    spawnPos = new Vector3(0,0,5); 
+                    
+                    if (shouldSpawnEntry && !entrySpawned)
+                    {
+                        chosenPlane = southMapEntryPlanes[Random.Range(0,southMapEntryPlanes.Length-1)];
+                        entrySpawned = true;
+                    } else if (shouldStopSpawning) {
+                        chosenPlane = southEntryPlanes[0];
+                    } else {
+                        chosenPlane = southEntryPlanes[Random.Range(1,southEntryPlanes.Length-1)];
+                    }
+                }
+                else if (ep.gameObject.name == "East Entry") 
+                { 
+                    spawnPos = new Vector3(5,0,0); 
+                        
+                    if (shouldSpawnEntry && !entrySpawned)
+                    {
+                        chosenPlane = westMapEntryPlanes[Random.Range(0,westMapEntryPlanes.Length-1)];
+                        entrySpawned = true;
+                    } else if (shouldStopSpawning) {
+                        chosenPlane = westEntryPlanes[0];    
+                    } else {
+                        chosenPlane = westEntryPlanes[Random.Range(1,westEntryPlanes.Length-1)];
+                    }
+                }
+                else if (ep.gameObject.name == "South Entry") 
+                { 
+                    spawnPos = new Vector3(0,0,-5); 
+                    
+                    if (shouldSpawnEntry && !entrySpawned)
+                    {
+                        chosenPlane = northMapEntryPlanes[Random.Range(0,northMapEntryPlanes.Length-1)];
+                        entrySpawned = true;
+                    } else if (shouldStopSpawning) {
+                        chosenPlane = northEntryPlanes[0];    
+                    } else {
+                        chosenPlane = northEntryPlanes[Random.Range(1,northEntryPlanes.Length-1)];
+                    }
+                }
+                else if (ep.gameObject.name == "West Entry") 
+                { 
+                    spawnPos = new Vector3(-5,0,0); 
+                    
+                    if (shouldSpawnEntry && !entrySpawned)
+                    {
+                        chosenPlane = eastMapEntryPlanes[Random.Range(0,eastMapEntryPlanes.Length-1)];
+                        entrySpawned = true;
+                    } else if (shouldStopSpawning) {
+                        chosenPlane = eastEntryPlanes[0];    
+                    } else {
+                        chosenPlane = eastEntryPlanes[Random.Range(1,eastEntryPlanes.Length-1)];
+                    }
+                }
+
+                
+                
+                // finally, instantiate the plane if there isn't one there already
+                spawnPos = spawnPos + entryPosition;
+                Debug.Log("Checking this location for colliders: " + spawnPos);
+                if (Physics.OverlapSphere(spawnPos, 0.05f).Length >= 1) 
+                {
+                    Debug.Log("There's something at this location.");
+                } else {
+                    GameObject instantiatedPlane = Object.Instantiate(chosenPlane, spawnPos, Quaternion.identity);
+                    instantiatedPlane.transform.SetParent(this.gameObject.transform);
+                    Debug.Log("Connecting " + instantiatedPlane.name + instantiatedPlane.transform.position + " to " + ep.transform.parent.gameObject.name + entryPosition);
+                    currentPlaneCt++;
+                
+                    // add new entry points to entrypoints list
+                    Transform t = instantiatedPlane.transform;
+                    foreach (Transform tr in t)
+                    {
+                        if (tr.tag == "Entry Point")
+                        {
+                            //Debug.Log("Distance between " + tr.name + " and " + ep.name + " is " + Vector3.Distance(tr.position, ep.position));
+                            if (Vector3.Distance(tr.position, ep.position) >= 1)
+                            {
+                                //Debug.Log("Adding " + tr.gameObject.name + tr.gameObject.transform.position + " to entryPoints.");
+                                entryPoints.Add(tr);
+                            } else {
+                                //Debug.Log("Prevented adding " + tr.gameObject.name + " to entryPoints.");
+                            }
+                        }
+                    }
+
+                    // break connecting walls
+                    ConnectToSurroundingRooms(instantiatedPlane);
+                }
+            }
+        }
+    }
+
+    void ConnectToSurroundingRooms(GameObject newPlane)
+    {
+        if (newPlane.transform.Find("North Wall"))
+        {
+            Collider[] northConnectedRooms = Physics.OverlapSphere(newPlane.transform.position + new Vector3(0,0,10), 0.05f);
+            if (northConnectedRooms.Length >= 1)
+            {
+                
+                    if (!northConnectedRooms[0].gameObject.transform.Find("South Wall"))
+                    {
+                        Debug.Log("Detected " + northConnectedRooms[0].gameObject.name + " does not have a South Wall. " + newPlane.name + " destroying northern wall.");
+                        Destroy(newPlane.transform.Find("North Wall").gameObject);
+                    }
+                
+            }
+        }
+
+        if (newPlane.transform.Find("East Wall"))
+        {
+            Collider[] eastConnectedRooms = Physics.OverlapSphere(newPlane.transform.position + new Vector3(10,0,0), 0.05f);
+            if (eastConnectedRooms.Length >= 1)
+            {
+                
+                if (!eastConnectedRooms[0].gameObject.transform.Find("West Wall"))
+                {
+                    Debug.Log("Detected " + eastConnectedRooms[0].gameObject.name + " does not have a West Wall. " + newPlane.name + " destroying eastern wall.");
+                    Destroy(newPlane.transform.Find("East Wall").gameObject);
+                } 
+                
+            }
+        }
+
+        if (newPlane.transform.Find("South Wall"))
+        {
+            Collider[] southConnectedRooms = Physics.OverlapSphere(newPlane.transform.position + new Vector3(0,0,-10), 0.05f);
+            if (southConnectedRooms.Length >= 1)
+            {
+                
+                if (!southConnectedRooms[0].gameObject.transform.Find("North Wall"))
+                {
+                    Debug.Log("Detected " + southConnectedRooms[0].gameObject.name + " does not have a North Wall. " + newPlane.name + " destroying southern wall.");
+                    Destroy(newPlane.transform.Find("South Wall").gameObject);
+                }
+                
+            }
+        }
+
+        if (newPlane.transform.Find("West Wall"))
+        {
+            Collider[] westConnectedRooms = Physics.OverlapSphere(newPlane.transform.position + new Vector3(-10,0,0), 0.05f);
+            if (westConnectedRooms.Length >= 1)
+            {
+                
+                if (!westConnectedRooms[0].gameObject.transform.Find("East Wall"))
+                {
+                    Debug.Log("Detected " + westConnectedRooms[0].gameObject.name + " does not have an East Wall. " + newPlane.name + " destroying western wall.");
+                    Destroy(newPlane.transform.Find("West Wall").gameObject);
+                }
+                
+            }
+        }
+
+    }
+}
