@@ -97,6 +97,7 @@ namespace StarterAssets
         private int _animIDJump;
         private int _animIDFreeFall;
         private int _animIDMotionSpeed;
+        private int _animIDAttack1;
 
 #if ENABLE_INPUT_SYSTEM 
         private PlayerInput _playerInput;
@@ -159,6 +160,7 @@ namespace StarterAssets
             JumpAndGravity();
             GroundedCheck();
             Move();
+            Attack();
         }
 
         private void LateUpdate()
@@ -173,6 +175,7 @@ namespace StarterAssets
             _animIDJump = Animator.StringToHash("Jump");
             _animIDFreeFall = Animator.StringToHash("FreeFall");
             _animIDMotionSpeed = Animator.StringToHash("MotionSpeed");
+            _animIDAttack1 = Animator.StringToHash("Attack1");
         }
 
         private void GroundedCheck()
@@ -387,6 +390,28 @@ namespace StarterAssets
             {
                 AudioSource.PlayClipAtPoint(LandingAudioClip, transform.TransformPoint(_controller.center), FootstepAudioVolume);
             }
+        }
+
+        private void Attack()
+        {
+            // reset triggers
+            if (_hasAnimator)
+            {
+                _animator.ResetTrigger(_animIDAttack1);
+            }
+
+            //TODO: create combo logic
+            if (_input.attack1)
+            {
+                // update animator if using character
+                    if (_hasAnimator)
+                    {
+                        _animator.SetTrigger(_animIDAttack1);
+                    }
+            }
+
+            // reset attack bools
+            _input.attack1 = false;
         }
     }
 }

@@ -4,10 +4,12 @@ using UnityEngine;
 
 public class Room : MonoBehaviour
 {
-    bool isEntrance;
+    [SerializeField]bool isEntrance;
     Transform entrance;
-    bool isExit;
+    [SerializeField]bool isExit;
     Transform exit;
+    [SerializeField]float spawnerChance = 0.7f;
+    [SerializeField] Spawner spawner;
 
     // Start is called before the first frame update
     void Start()
@@ -15,6 +17,15 @@ public class Room : MonoBehaviour
         if (isEntrance) { entrance = gameObject.transform.Find("Map Entrance"); }
         if (isExit) { exit = gameObject.transform.Find("Map Exit"); }
 
+        if (!isEntrance && !isExit)
+        {
+            // decide randomly if there will be a spawner
+            float rand = Random.Range(0f,1f);
+            if (rand >= spawnerChance && spawner)
+            {
+                Object.Instantiate(spawner, this.transform);
+            }
+        }
     }
 
     // Update is called once per frame

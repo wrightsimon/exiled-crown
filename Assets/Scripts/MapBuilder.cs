@@ -27,6 +27,7 @@ public class MapBuilder : MonoBehaviour
     
     bool shouldStopSpawning = false;
     bool shouldSpawnEntry = false;
+    bool spawningEntry = false;
     bool entrySpawned = false;
 
     // Start is called before the first frame update
@@ -60,8 +61,9 @@ public class MapBuilder : MonoBehaviour
                     // create a chance of adding a map entry point
                     // or if this is the last remainining entry point
                     int r = Random.Range(0, currentPlaneCt);
-                    if (r >= minPlaneNo || i == entryPoints.Count-1)
+                    if (r >= minPlaneNo || entryPoints.Count-1 == 0)
                     {
+                        Debug.Log("Allowing entrance spawn. Current remaining entry points: " + entryPoints.Count);
                         shouldSpawnEntry = true;
                     } 
                 }
@@ -80,8 +82,9 @@ public class MapBuilder : MonoBehaviour
                     
                     if (shouldSpawnEntry && !entrySpawned)
                     {
+                        Debug.Log(ep.parent.name + " spawning South-entry Entrance plane.");
                         chosenPlane = southMapEntryPlanes[Random.Range(0,southMapEntryPlanes.Length-1)];
-                        entrySpawned = true;
+                        spawningEntry = true;
                     } else if (shouldStopSpawning) {
                         chosenPlane = southEntryPlanes[0];
                     } else {
@@ -94,8 +97,9 @@ public class MapBuilder : MonoBehaviour
                         
                     if (shouldSpawnEntry && !entrySpawned)
                     {
+                        Debug.Log(ep.parent.name + " spawning West-entry Entrance plane.");
                         chosenPlane = westMapEntryPlanes[Random.Range(0,westMapEntryPlanes.Length-1)];
-                        entrySpawned = true;
+                        spawningEntry = true;
                     } else if (shouldStopSpawning) {
                         chosenPlane = westEntryPlanes[0];    
                     } else {
@@ -108,8 +112,9 @@ public class MapBuilder : MonoBehaviour
                     
                     if (shouldSpawnEntry && !entrySpawned)
                     {
+                        Debug.Log(ep.parent.name + " spawning North-entry entrance plane.");
                         chosenPlane = northMapEntryPlanes[Random.Range(0,northMapEntryPlanes.Length-1)];
-                        entrySpawned = true;
+                        spawningEntry = true;
                     } else if (shouldStopSpawning) {
                         chosenPlane = northEntryPlanes[0];    
                     } else {
@@ -122,8 +127,9 @@ public class MapBuilder : MonoBehaviour
                     
                     if (shouldSpawnEntry && !entrySpawned)
                     {
+                        Debug.Log(ep.parent.name + " spawning East-entry entrance plane.");
                         chosenPlane = eastMapEntryPlanes[Random.Range(0,eastMapEntryPlanes.Length-1)];
-                        entrySpawned = true;
+                        spawningEntry = true;
                     } else if (shouldStopSpawning) {
                         chosenPlane = eastEntryPlanes[0];    
                     } else {
@@ -135,15 +141,25 @@ public class MapBuilder : MonoBehaviour
                 
                 // finally, instantiate the plane if there isn't one there already
                 spawnPos = spawnPos + entryPosition;
-                Debug.Log("Checking this location for colliders: " + spawnPos);
+                //Debug.Log("Checking this location for colliders: " + spawnPos);
                 if (Physics.OverlapSphere(spawnPos, 0.05f).Length >= 1) 
                 {
-                    Debug.Log("There's something at this location.");
+                    //Debug.Log("There's something at this location.");
+                    if (spawningEntry && !entrySpawned) 
+                    { 
+                        Debug.Log("Attempting to spawn an entry, but there is something in the way. Resetting.");
+                        spawningEntry = false;
+                    }
                 } else {
                     GameObject instantiatedPlane = Object.Instantiate(chosenPlane, spawnPos, Quaternion.identity);
                     instantiatedPlane.transform.SetParent(this.gameObject.transform);
-                    Debug.Log("Connecting " + instantiatedPlane.name + instantiatedPlane.transform.position + " to " + ep.transform.parent.gameObject.name + entryPosition);
+                    //Debug.Log("Connecting " + instantiatedPlane.name + instantiatedPlane.transform.position + " to " + ep.transform.parent.gameObject.name + entryPosition);
                     currentPlaneCt++;
+                    if (spawningEntry && !entrySpawned) 
+                    {
+                        Debug.Log("Successfully spawned entry.");
+                        entrySpawned = true;
+                    }
                 
                     // add new entry points to entrypoints list
                     Transform t = instantiatedPlane.transform;
@@ -179,7 +195,7 @@ public class MapBuilder : MonoBehaviour
                 
                     if (!northConnectedRooms[0].gameObject.transform.Find("South Wall"))
                     {
-                        Debug.Log("Detected " + northConnectedRooms[0].gameObject.name + " does not have a South Wall. " + newPlane.name + " destroying northern wall.");
+                        //Debug.Log("Detected " + northConnectedRooms[0].gameObject.name + " does not have a South Wall. " + newPlane.name + " destroying northern wall.");
                         Destroy(newPlane.transform.Find("North Wall").gameObject);
                     }
                 
@@ -194,7 +210,7 @@ public class MapBuilder : MonoBehaviour
                 
                 if (!eastConnectedRooms[0].gameObject.transform.Find("West Wall"))
                 {
-                    Debug.Log("Detected " + eastConnectedRooms[0].gameObject.name + " does not have a West Wall. " + newPlane.name + " destroying eastern wall.");
+                    //Debug.Log("Detected " + eastConnectedRooms[0].gameObject.name + " does not have a West Wall. " + newPlane.name + " destroying eastern wall.");
                     Destroy(newPlane.transform.Find("East Wall").gameObject);
                 } 
                 
@@ -209,7 +225,7 @@ public class MapBuilder : MonoBehaviour
                 
                 if (!southConnectedRooms[0].gameObject.transform.Find("North Wall"))
                 {
-                    Debug.Log("Detected " + southConnectedRooms[0].gameObject.name + " does not have a North Wall. " + newPlane.name + " destroying southern wall.");
+                    //Debug.Log("Detected " + southConnectedRooms[0].gameObject.name + " does not have a North Wall. " + newPlane.name + " destroying southern wall.");
                     Destroy(newPlane.transform.Find("South Wall").gameObject);
                 }
                 
@@ -224,7 +240,7 @@ public class MapBuilder : MonoBehaviour
                 
                 if (!westConnectedRooms[0].gameObject.transform.Find("East Wall"))
                 {
-                    Debug.Log("Detected " + westConnectedRooms[0].gameObject.name + " does not have an East Wall. " + newPlane.name + " destroying western wall.");
+                    //Debug.Log("Detected " + westConnectedRooms[0].gameObject.name + " does not have an East Wall. " + newPlane.name + " destroying western wall.");
                     Destroy(newPlane.transform.Find("West Wall").gameObject);
                 }
                 
