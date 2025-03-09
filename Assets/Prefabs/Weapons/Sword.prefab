@@ -135,7 +135,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dmgMin: 8
   dmgMax: 12
-  weaponType: 0
+  weaponType: 1
 --- !u!54 &8026789127005315408
 Rigidbody:
   m_ObjectHideFlags: 0

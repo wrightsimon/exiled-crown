@@ -2486,12 +2486,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca75b22d668717c45ab980adf1f2d2b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _rightHandSocket: {fileID: 4071529096721167639}
-  _leftHandSocket: {fileID: 3229583428779991198}
+  _mainHandSocket: {fileID: 4071529096721167639}
+  _offHandSocket: {fileID: 3229583428779991198}
   _weapon: {fileID: 3560507272984594026, guid: 49ee1edbd8e4b0d42bb3648d7f10a320, type: 3}
   _shield: {fileID: 1327894643296934, guid: 30360398eb32bd24390545be6837e97f, type: 3}
-  _swordAndShieldEquipped: 1
-  _axeEquipped: 0
 --- !u!114 &2237710045158284854
 MonoBehaviour:
   m_ObjectHideFlags: 0

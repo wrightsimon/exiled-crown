@@ -17,10 +17,4 @@ public class PlayerSpawner : MonoBehaviour
             Debug.Log("Could not find Map Entrance. Player not spawning.");
         }
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

@@ -22,8 +22,10 @@ public class MapBuilder : MonoBehaviour
     [SerializeField] GameObject[] southMapEntryPlanes;
     [SerializeField] GameObject[] westMapEntryPlanes;
 
-    [SerializeField] GameObject wall;
+    [SerializeField] GameObject m_Filler;
     List<Transform> entryPoints = new List<Transform>();
+
+    List<GameObject> m_instantiatedPlanes = new List<GameObject>();
     
     bool shouldStopSpawning = false;
     bool shouldSpawnEntry = false;
@@ -32,6 +34,12 @@ public class MapBuilder : MonoBehaviour
 
     // Start is called before the first frame update
     void Start()
+    {
+        CreateMap();
+        ConnectSurroundingRooms();
+    }
+
+    void CreateMap()
     {
         exitPlane = exitPlanes[Random.Range(0, exitPlanes.Length-1)];
         Object.Instantiate(exitPlane, this.gameObject.transform);
@@ -63,7 +71,7 @@ public class MapBuilder : MonoBehaviour
                     int r = Random.Range(0, currentPlaneCt);
                     if (r >= minPlaneNo || entryPoints.Count-1 == 0)
                     {
-                        Debug.Log("Allowing entrance spawn. Current remaining entry points: " + entryPoints.Count);
+                        //Debug.Log("Allowing entrance spawn. Current remaining entry points: " + entryPoints.Count);
                         shouldSpawnEntry = true;
                     } 
                 }
@@ -82,7 +90,7 @@ public class MapBuilder : MonoBehaviour
                     
                     if (shouldSpawnEntry && !entrySpawned)
                     {
-                        Debug.Log(ep.parent.name + " spawning South-entry Entrance plane.");
+                        //Debug.Log(ep.parent.name + " spawning South-entry Entrance plane.");
                         chosenPlane = southMapEntryPlanes[Random.Range(0,southMapEntryPlanes.Length-1)];
                         spawningEntry = true;
                     } else if (shouldStopSpawning) {
@@ -97,7 +105,7 @@ public class MapBuilder : MonoBehaviour
                         
                     if (shouldSpawnEntry && !entrySpawned)
                     {
-                        Debug.Log(ep.parent.name + " spawning West-entry Entrance plane.");
+                        //Debug.Log(ep.parent.name + " spawning West-entry Entrance plane.");
                         chosenPlane = westMapEntryPlanes[Random.Range(0,westMapEntryPlanes.Length-1)];
                         spawningEntry = true;
                     } else if (shouldStopSpawning) {
@@ -112,7 +120,7 @@ public class MapBuilder : MonoBehaviour
                     
                     if (shouldSpawnEntry && !entrySpawned)
                     {
-                        Debug.Log(ep.parent.name + " spawning North-entry entrance plane.");
+                        //Debug.Log(ep.parent.name + " spawning North-entry entrance plane.");
                         chosenPlane = northMapEntryPlanes[Random.Range(0,northMapEntryPlanes.Length-1)];
                         spawningEntry = true;
                     } else if (shouldStopSpawning) {
@@ -127,7 +135,7 @@ public class MapBuilder : MonoBehaviour
                     
                     if (shouldSpawnEntry && !entrySpawned)
                     {
-                        Debug.Log(ep.parent.name + " spawning East-entry entrance plane.");
+                        //Debug.Log(ep.parent.name + " spawning East-entry entrance plane.");
                         chosenPlane = eastMapEntryPlanes[Random.Range(0,eastMapEntryPlanes.Length-1)];
                         spawningEntry = true;
                     } else if (shouldStopSpawning) {
@@ -147,17 +155,21 @@ public class MapBuilder : MonoBehaviour
                     //Debug.Log("There's something at this location.");
                     if (spawningEntry && !entrySpawned) 
                     { 
-                        Debug.Log("Attempting to spawn an entry, but there is something in the way. Resetting.");
+                        //Debug.Log("Attempting to spawn an entry, but there is something in the way. Resetting.");
                         spawningEntry = false;
                     }
                 } else {
                     GameObject instantiatedPlane = Object.Instantiate(chosenPlane, spawnPos, Quaternion.identity);
                     instantiatedPlane.transform.SetParent(this.gameObject.transform);
+
+                    // add instantiated plane to the list
+                    m_instantiatedPlanes.Add(instantiatedPlane);
+                    
                     //Debug.Log("Connecting " + instantiatedPlane.name + instantiatedPlane.transform.position + " to " + ep.transform.parent.gameObject.name + entryPosition);
                     currentPlaneCt++;
                     if (spawningEntry && !entrySpawned) 
                     {
-                        Debug.Log("Successfully spawned entry.");
+                        //Debug.Log("Successfully spawned entry.");
                         entrySpawned = true;
                     }
                 
@@ -178,74 +190,138 @@ public class MapBuilder : MonoBehaviour
                         }
                     }
 
-                    // break connecting walls
-                    ConnectToSurroundingRooms(instantiatedPlane);
                 }
             }
         }
     }
 
-    void ConnectToSurroundingRooms(GameObject newPlane)
+    void ConnectSurroundingRooms()
     {
-        if (newPlane.transform.Find("North Wall"))
+        foreach (GameObject go in m_instantiatedPlanes)
         {
-            Collider[] northConnectedRooms = Physics.OverlapSphere(newPlane.transform.position + new Vector3(0,0,10), 0.05f);
-            if (northConnectedRooms.Length >= 1)
+            // if room to the north has no south wall, 
+            // destroy the north wall
+            // or if there's no room to the north, 
+            // spawn a filler room
+            if (go.transform.Find("North Wall"))
             {
-                
-                    if (!northConnectedRooms[0].gameObject.transform.Find("South Wall"))
+                Collider[] northConnectedRooms = Physics.OverlapSphere(go.transform.position + new Vector3(0, 0, 10), 0.05f);
+                if (northConnectedRooms.Length >= 1)
+                {
+
+                    if (!northConnectedRooms[0].gameObject.transform.parent.Find("South Wall"))
                     {
-                        //Debug.Log("Detected " + northConnectedRooms[0].gameObject.name + " does not have a South Wall. " + newPlane.name + " destroying northern wall.");
-                        Destroy(newPlane.transform.Find("North Wall").gameObject);
+                        //Debug.Log("Detected " + northConnectedRooms[0].gameObject.name + " does not have a South Wall. " + go.name + " destroying northern wall.");
+                        Destroy(go.transform.Find("North Wall").gameObject);
                     }
-                
-            }
-        }
 
-        if (newPlane.transform.Find("East Wall"))
-        {
-            Collider[] eastConnectedRooms = Physics.OverlapSphere(newPlane.transform.position + new Vector3(10,0,0), 0.05f);
-            if (eastConnectedRooms.Length >= 1)
-            {
-                
-                if (!eastConnectedRooms[0].gameObject.transform.Find("West Wall"))
-                {
-                    //Debug.Log("Detected " + eastConnectedRooms[0].gameObject.name + " does not have a West Wall. " + newPlane.name + " destroying eastern wall.");
-                    Destroy(newPlane.transform.Find("East Wall").gameObject);
-                } 
-                
-            }
-        }
-
-        if (newPlane.transform.Find("South Wall"))
-        {
-            Collider[] southConnectedRooms = Physics.OverlapSphere(newPlane.transform.position + new Vector3(0,0,-10), 0.05f);
-            if (southConnectedRooms.Length >= 1)
-            {
-                
-                if (!southConnectedRooms[0].gameObject.transform.Find("North Wall"))
-                {
-                    //Debug.Log("Detected " + southConnectedRooms[0].gameObject.name + " does not have a North Wall. " + newPlane.name + " destroying southern wall.");
-                    Destroy(newPlane.transform.Find("South Wall").gameObject);
+                } else {
+                    GameObject instantiatedWall = Instantiate(m_Filler, go.transform.position + new Vector3(0, 0, 10), Quaternion.identity);
+                    instantiatedWall.transform.SetParent(this.gameObject.transform);
                 }
-                
             }
-        }
 
-        if (newPlane.transform.Find("West Wall"))
-        {
-            Collider[] westConnectedRooms = Physics.OverlapSphere(newPlane.transform.position + new Vector3(-10,0,0), 0.05f);
-            if (westConnectedRooms.Length >= 1)
+            // if room to the east has no west wall, 
+            // destroy the east wall
+            // or if there's no room to the east, 
+            // spawn a filler room
+            if (go.transform.Find("East Wall"))
             {
-                
-                if (!westConnectedRooms[0].gameObject.transform.Find("East Wall"))
+                Collider[] eastConnectedRooms = Physics.OverlapSphere(go.transform.position + new Vector3(10, 0, 0), 0.05f);
+                if (eastConnectedRooms.Length >= 1)
                 {
-                    //Debug.Log("Detected " + westConnectedRooms[0].gameObject.name + " does not have an East Wall. " + newPlane.name + " destroying western wall.");
-                    Destroy(newPlane.transform.Find("West Wall").gameObject);
+
+                    if (!eastConnectedRooms[0].gameObject.transform.parent.Find("West Wall"))
+                    {
+                        //Debug.Log("Detected " + eastConnectedRooms[0].gameObject.name + " does not have a West Wall. " + go.name + " destroying eastern wall.");
+                        Destroy(go.transform.Find("East Wall").gameObject);
+                    }
+
+                } else {
+                    GameObject instantiatedWall = Instantiate(m_Filler, go.transform.position + new Vector3(10, 0, 0), Quaternion.identity);
+                    instantiatedWall.transform.SetParent(this.gameObject.transform);
                 }
-                
+            }
+
+            // if room to the south has no north wall, 
+            // destroy the south wall
+            // or if there's no room to the south, 
+            // spawn a filler room
+            if (go.transform.Find("South Wall"))
+            {
+                Collider[] southConnectedRooms = Physics.OverlapSphere(go.transform.position + new Vector3(0, 0, -10), 0.05f);
+                if (southConnectedRooms.Length >= 1)
+                {
+
+                    if (!southConnectedRooms[0].gameObject.transform.parent.Find("North Wall"))
+                    {
+                        //Debug.Log("Detected " + southConnectedRooms[0].gameObject.name + " does not have a North Wall. " + go.name + " destroying southern wall.");
+                        Destroy(go.transform.Find("South Wall").gameObject);
+                    }
+
+                } else {
+                    GameObject instantiatedWall = Instantiate(m_Filler, go.transform.position + new Vector3(0, 0, -10), Quaternion.identity);
+                    instantiatedWall.transform.SetParent(this.gameObject.transform);
+                }
+            }
+
+            // if room to the west has no east wall, 
+            // destroy the west wall
+            // or if there's no room to the west, 
+            // spawn a filler room
+            if (go.transform.Find("West Wall"))
+            {
+                Collider[] westConnectedRooms = Physics.OverlapSphere(go.transform.position + new Vector3(-10, 0, 0), 0.05f);
+                if (westConnectedRooms.Length >= 1)
+                {
+
+                    if (!westConnectedRooms[0].gameObject.transform.parent.Find("East Wall"))
+                    {
+                        //Debug.Log("Detected " + westConnectedRooms[0].gameObject.name + " does not have an East Wall. " + go.name + " destroying western wall.");
+                        Destroy(go.transform.Find("West Wall").gameObject);
+                    }
+
+                } else {
+                    GameObject instantiatedWall = Instantiate(m_Filler, go.transform.position + new Vector3(-10, 0, 0), Quaternion.identity);
+                    instantiatedWall.transform.SetParent(this.gameObject.transform);
+                }
+            }
+
+            // if there's no room to the northeast,
+            // spawn a filler room
+            Collider[] northeastConnectedRooms = Physics.OverlapSphere(go.transform.position + new Vector3(10, 0, 10), 0.05f);
+            if (northeastConnectedRooms.Length <= 0)
+            {
+                GameObject instantiatedWall = Instantiate(m_Filler, go.transform.position + new Vector3(10, 0, 10), Quaternion.identity);
+                instantiatedWall.transform.SetParent(this.gameObject.transform);
+            }
+
+            // if there's no room to the northwest,
+            // spawn a filler room
+            Collider[] northwestConnectedRooms = Physics.OverlapSphere(go.transform.position + new Vector3(-10, 0, 10), 0.05f);
+            if (northwestConnectedRooms.Length <= 0)
+            {
+                GameObject instantiatedWall = Instantiate(m_Filler, go.transform.position + new Vector3(-10, 0, 10), Quaternion.identity);
+                instantiatedWall.transform.SetParent(this.gameObject.transform);
+            }
+
+            // if there's no room to the southwest,
+            // spawn a filler room
+            Collider[] southwestConnectedRooms = Physics.OverlapSphere(go.transform.position + new Vector3(-10, 0, -10), 0.05f);
+            if (southwestConnectedRooms.Length <= 0)
+            {
+                GameObject instantiatedWall = Instantiate(m_Filler, go.transform.position + new Vector3(-10, 0, -10), Quaternion.identity);
+                instantiatedWall.transform.SetParent(this.gameObject.transform);
+            }
+
+            // if there's no room to the southeast,
+            // spawn a filler room
+            Collider[] southeastConnectedRooms = Physics.OverlapSphere(go.transform.position + new Vector3(10, 0, -10), 0.05f);
+            if (southeastConnectedRooms.Length <= 0)
+            {
+                GameObject instantiatedWall = Instantiate(m_Filler, go.transform.position + new Vector3(10, 0, -10), Quaternion.identity);
+                instantiatedWall.transform.SetParent(this.gameObject.transform);
             }
         }
-
     }
 }

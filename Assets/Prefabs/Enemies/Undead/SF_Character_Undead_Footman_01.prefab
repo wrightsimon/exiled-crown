@@ -1391,6 +1391,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 25
+  m_HurtNoises: []
+  m_DeathNoises: []
   m_HurtAnimationString: 
   m_DeadAnimationString: Death_b
 --- !u!114 &6660185914007878409
@@ -1407,7 +1409,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_MainHandSocket: {fileID: 6128767376476553395}
   m_OffHandSocket: {fileID: 3757913578481762183}
-  m_Weapon: {fileID: 4653799433948011467, guid: 234e7a8e5677b6948bc20edd3787f802, type: 3}
+  m_Weapon: {fileID: 3718456511667849105, guid: 45f0cac8f76d6144dbdab212323b5a08, type: 3}
 --- !u!1 &123560
 GameObject:
   m_ObjectHideFlags: 0

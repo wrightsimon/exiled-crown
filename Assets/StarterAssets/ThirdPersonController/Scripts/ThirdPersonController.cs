@@ -91,6 +91,11 @@ namespace StarterAssets
         private float _jumpTimeoutDelta;
         private float _fallTimeoutDelta;
 
+        // combo variables
+        private float _comboWindow = 0.5f;
+        private int _currentComboHits = 0;
+        private float _comboTimer = 0f;
+
         // animation IDs
         private int _animIDSpeed;
         private int _animIDGrounded;
@@ -98,6 +103,9 @@ namespace StarterAssets
         private int _animIDFreeFall;
         private int _animIDMotionSpeed;
         private int _animIDAttack1;
+        private int _animIDLightAttack1;
+        private int _animIDLightAttack2;
+        private int _animIDLightAttack3;
 
 #if ENABLE_INPUT_SYSTEM 
         private PlayerInput _playerInput;
@@ -157,6 +165,18 @@ namespace StarterAssets
         {
             _hasAnimator = TryGetComponent(out _animator);
 
+            // update attack combo timer
+            if (_currentComboHits > 0)
+            {
+                _comboTimer += Time.deltaTime;
+                
+                // reset combo if timer runs out
+                if (_comboTimer > _comboWindow)
+                {
+                    ResetCombo();
+                }
+            }
+
             JumpAndGravity();
             GroundedCheck();
             Move();
@@ -176,6 +196,9 @@ namespace StarterAssets
             _animIDFreeFall = Animator.StringToHash("FreeFall");
             _animIDMotionSpeed = Animator.StringToHash("MotionSpeed");
             _animIDAttack1 = Animator.StringToHash("Attack1");
+            _animIDLightAttack1 = Animator.StringToHash("LightAttack1");
+            _animIDLightAttack2 = Animator.StringToHash("LightAttack2");
+            _animIDLightAttack3 = Animator.StringToHash("LightAttack3");
         }
 
         private void GroundedCheck()
@@ -394,24 +417,71 @@ namespace StarterAssets
 
         private void Attack()
         {
+            if (!_hasAnimator) 
+            {
+                Debug.Log("Animator component missing. Player cannot Attack"); 
+                return;
+            }
             // reset triggers
             if (_hasAnimator)
             {
                 _animator.ResetTrigger(_animIDAttack1);
             }
-
-            //TODO: create combo logic
+            
             if (_input.attack1)
             {
-                // update animator if using character
-                    if (_hasAnimator)
+                
+                if (_comboTimer <= _comboWindow)
+                {
+                    // if within the combo window, progress combo
+                    _currentComboHits++;
+                    _comboTimer = 0f; // Reset the timer after a successful hit
+                    int currentCombo = Mathf.Clamp(_currentComboHits, 0, 3);
+
+                    if (currentCombo >= 1 && !_animator.GetCurrentAnimatorStateInfo(1).IsName("LightAttack1") && !_animator.GetCurrentAnimatorStateInfo(1).IsName("LightAttack2") && !_animator.GetCurrentAnimatorStateInfo(1).IsName("LightAttack3"))
                     {
+                        // first hit logic
+                        Debug.Log("First hit");
                         _animator.SetTrigger(_animIDAttack1);
+                        _animator.SetBool(_animIDLightAttack1, true);
+                        _animator.SetBool(_animIDLightAttack2, false);
+                        _animator.SetBool(_animIDLightAttack3, false);
                     }
+                    else if (currentCombo >= 2 && _animator.GetCurrentAnimatorStateInfo(1).IsName("LightAttack1"))
+                    {
+                        // second hit logic
+                        Debug.Log("Second Hit");
+                        _animator.SetBool(_animIDLightAttack1, false);
+                        _animator.SetBool(_animIDLightAttack2, true);
+                        _animator.SetBool(_animIDLightAttack3, false);
+                    }
+                    else if (currentCombo >= 3 && _animator.GetCurrentAnimatorStateInfo(1).IsName("LightAttack2"))
+                    {
+                        // third hit logic
+                        Debug.Log("Third and final hit");
+                        _animator.SetBool(_animIDLightAttack1, false);
+                        _animator.SetBool(_animIDLightAttack2, false);
+                        _animator.SetBool(_animIDLightAttack3, true);
+                        
+                        ResetCombo();
+                    }
+                }
+                else
+                {
+                    // if button is pressed after combo window, reset combo
+                    ResetCombo();
+                }
             }
 
             // reset attack bools
             _input.attack1 = false;
+        }
+
+        void ResetCombo()
+        {
+            _currentComboHits = 0;
+            _comboTimer = 0f;
+            Debug.Log("Combo Reset");
         }
     }
 }

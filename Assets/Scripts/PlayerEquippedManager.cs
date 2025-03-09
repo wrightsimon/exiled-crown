@@ -4,26 +4,25 @@ using UnityEngine;
 
 public class PlayerEquippedManager : MonoBehaviour
 {
-    [SerializeField] Transform _rightHandSocket;
-    [SerializeField] Transform _leftHandSocket;
+    [SerializeField] Transform _mainHandSocket;
+    [SerializeField] Transform _offHandSocket;
     [SerializeField] Weapon _weapon;
     [SerializeField] GameObject _shield;
-    [SerializeField] bool _swordAndShieldEquipped;
-    [SerializeField] bool _axeEquipped;
 
     private Animator _animator;
     private bool _hasAnimator;
 
     Weapon instantiatedWeapon;
 
-    void Start()
+    void Awake()
     {
         _hasAnimator = TryGetComponent(out _animator);
 
-        if (_hasAnimator)
+        if (_hasAnimator && _weapon)
         {
-            if (_swordAndShieldEquipped) {_animator.SetLayerWeight(_animator.GetLayerIndex("Sword and Shield"), 1); }
-            else if (_axeEquipped) {_animator.SetLayerWeight(_animator.GetLayerIndex("Axe"), 1); }
+            // set the layer weight based on the type of weapon equipped.
+            _animator.SetLayerWeight(_weapon.GetWeaponType(), 1);
+            
         }
 
         ConnectWeaponsToSockets();
@@ -33,12 +32,14 @@ public class PlayerEquippedManager : MonoBehaviour
     {
         if (_weapon)
         {
-            instantiatedWeapon = Object.Instantiate(_weapon, _rightHandSocket);
-        }
+            instantiatedWeapon = Object.Instantiate(_weapon, _mainHandSocket);
 
-        if (_swordAndShieldEquipped)
-        {
-            Object.Instantiate(_shield, _leftHandSocket);
+            // if the weapon is Slashing (Sword and Shield)
+            // instantiate the off-hand
+            if (_weapon.GetWeaponType() == 1)
+            {
+                Object.Instantiate(_shield, _offHandSocket);
+            }
         }
     }
 

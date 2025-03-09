@@ -6,7 +6,7 @@ public class Weapon : MonoBehaviour
 {
     [SerializeField] int dmgMin = 8;
     [SerializeField] int dmgMax = 12;
-    [SerializeField] int weaponType;
+    [SerializeField] WeaponType weaponType;
 
     public void ActivateCollider()
     {
@@ -43,6 +43,8 @@ public class Weapon : MonoBehaviour
 
     public int GetWeaponType()
     {
-        return weaponType;
+        return (int)weaponType;
     }
 }
+
+public enum WeaponType {Stabbing = 0, Slashing = 1, Crushing = 2}

@@ -3242,6 +3242,7 @@ MonoBehaviour:
   - rid: 1323049660099068099
   - rid: 1323049660099068100
   - rid: 1323049660099068209
+  - rid: 3662362244158587139
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
@@ -3279,6 +3280,14 @@ MonoBehaviour:
           m_Value1: 15994331097222920743
         Name: Attack Speed
         m_Value: 1
+    - rid: 3662362244158587139
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 2741322414464887818
+          m_Value1: 11146282858925367753
+        Name: Move Speed
+        m_Value: 5
 --- !u!114 &5537406867432011498
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3306,6 +3315,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 20
+  m_HurtNoises: []
+  m_DeathNoises: []
   m_HurtAnimationString: 
   m_DeadAnimationString: Death_b
 --- !u!114 &1855165936929041838
