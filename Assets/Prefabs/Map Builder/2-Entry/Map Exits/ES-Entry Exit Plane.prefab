@@ -44,6 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27a0641bb878b3246a84d48de0fe8c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  allowRandomRotation: 1
   gameObjects:
   - {fileID: 129984, guid: 688d439df2dc10f41ab97b3b9c80f536, type: 3}
   - {fileID: 172104, guid: fec2800288d5bd445a3331ba8c86d864, type: 3}
@@ -52,8 +53,6 @@ MonoBehaviour:
   - {fileID: 182302, guid: da23ba8fe87e9af498d23ecc4106ef8f, type: 3}
   - {fileID: 179784, guid: e40c557e734b76f439c0bbbe01116450, type: 3}
   - {fileID: 100364, guid: 66d80de86c4805441ac4a5653b6e0451, type: 3}
-  - {fileID: 116960, guid: f8ff394bc85a387479a757c834e51114, type: 3}
-  - {fileID: 191860, guid: 0d76499cc822cf4449c0aa69122deeb4, type: 3}
 --- !u!1 &823736371270931942
 GameObject:
   m_ObjectHideFlags: 0

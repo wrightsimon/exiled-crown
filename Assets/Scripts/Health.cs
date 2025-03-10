@@ -74,6 +74,7 @@ public class Health : MonoBehaviour
     {
         if (_hasAnimator)
         {
+            Debug.Log("Activating Death animation");
             _animator.SetBool(_animIDDead, true);
         }
 
@@ -84,7 +85,8 @@ public class Health : MonoBehaviour
         CombatEventManager.CharacterDied(this);
 
         Debug.Log(this.name + " died.");
-        Destroy(this.gameObject, 2);
+        //GetComponent<Collider>().enabled = false;
+        Destroy(this.gameObject, 2f);
     }
 
     void PlayRandomSoundEffect(AudioClip[] SFXList)

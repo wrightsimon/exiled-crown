@@ -1391,7 +1391,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 25
-  m_HurtNoises: []
+  m_HurtNoises:
+  - {fileID: 8300000, guid: 5cb852d2cf078504db5b9aa6512998ef, type: 3}
+  - {fileID: 8300000, guid: 9366111353263ea438e1c66d5575d136, type: 3}
+  - {fileID: 8300000, guid: dd914aeae6f6b8b4ba70712cc6dd87eb, type: 3}
+  - {fileID: 8300000, guid: e1840e4c46697614d84485250bf3e923, type: 3}
+  - {fileID: 8300000, guid: 74281b8f1e270e64482a7984f3e08d3c, type: 3}
+  - {fileID: 8300000, guid: 7f8a95f947fcbd248878c0b56c544b84, type: 3}
+  - {fileID: 8300000, guid: 354ca7539ea553841b1e583e375c641e, type: 3}
+  - {fileID: 8300000, guid: 8eeaba244dd7e5d49b1b510214b83d3b, type: 3}
+  - {fileID: 8300000, guid: 6b94b4b5e701cf04193d629bd312b862, type: 3}
+  - {fileID: 8300000, guid: b066e3c394948bc4bb43d29630dad595, type: 3}
   m_DeathNoises: []
   m_HurtAnimationString: 
   m_DeadAnimationString: Death_b

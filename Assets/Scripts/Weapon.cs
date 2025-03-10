@@ -12,7 +12,7 @@ public class Weapon : MonoBehaviour
     {
         if (GetComponent<Collider>() != null)
         {
-            Debug.Log("Activating collider on " + name);
+            //Debug.Log("Activating collider on " + name);
             GetComponent<Collider>().enabled = true;
         }
     }
@@ -21,7 +21,7 @@ public class Weapon : MonoBehaviour
     {
         if (GetComponent<Collider>() != null)
         {
-            Debug.Log("Deactivating collider on " + name);
+            //Debug.Log("Deactivating collider on " + name);
             GetComponent<Collider>().enabled = false;
         }
     }
@@ -30,7 +30,7 @@ public class Weapon : MonoBehaviour
     {
         if (other.GetComponent<Health>()) 
         {
-            Debug.Log(name + " hit " + other.name);
+            //Debug.Log(name + " hit " + other.name);
             InflictDamage(other.GetComponent<Health>());}
     }
 

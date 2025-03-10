@@ -7,7 +7,7 @@ public class MapExitController : MonoBehaviour
     {
         if (other.gameObject.tag == "Player")
         {
-            SceneManager.LoadScene("GeneratedLevel");
+            SceneManager.LoadScene("GeneratedLevel_Undead");
         }
     }
 }
