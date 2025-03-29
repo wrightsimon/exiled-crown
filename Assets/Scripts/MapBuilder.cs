@@ -9,9 +9,9 @@ public class MapBuilder : MonoBehaviour
     [SerializeField] int minPlaneNo = 8;
     [SerializeField] int maxPlaneNo = 64;
     int currentPlaneCt = 0;
+    [SerializeField] PlanesSet[] planesSets;
     [SerializeField] GameObject[] exitPlanes;
     GameObject exitPlane;
-    [SerializeField] GameObject[] possiblePlanes;
     [SerializeField] GameObject[] northEntryPlanes;
     [SerializeField] GameObject[] eastEntryPlanes;
     [SerializeField] GameObject[] southEntryPlanes;
@@ -323,5 +323,42 @@ public class MapBuilder : MonoBehaviour
                 instantiatedWall.transform.SetParent(this.gameObject.transform);
             }
         }
+    }
+}
+
+[System.Serializable]
+public class PlanesSet
+{
+    public string label;
+    public GameObject[] exitPlanes;
+    public GameObject[] northEntryPlanes;
+    public GameObject[] eastEntryPlanes;
+    public GameObject[] southEntryPlanes;
+    public GameObject[] westEntryPlanes;
+    public GameObject[] northMapEntryPlanes;
+    public GameObject[] eastMapEntryPlanes;
+    public GameObject[] southMapEntryPlanes;
+    public GameObject[] westMapEntryPlanes;
+    public GameObject m_Filler;
+
+    public PlanesSet(string label, GameObject[] exitPlanes, 
+    GameObject[] northEntryPlanes, GameObject[] eastEntryPlanes,
+    GameObject[] southEntryPlanes, GameObject[] westEntryPlanes,
+    GameObject[] northMapEntryPlanes, GameObject[] eastMapEntryPlanes,
+    GameObject[] southMapEntryPlanes, GameObject[] westMapEntryPlanes,
+    GameObject m_Filler)
+    {
+        this.label = label;
+        this.exitPlanes = exitPlanes;
+        this.northEntryPlanes = northEntryPlanes;
+        this.eastEntryPlanes = eastEntryPlanes;
+        this.southEntryPlanes = southEntryPlanes;
+        this.westEntryPlanes = westEntryPlanes;
+        this.northMapEntryPlanes = northMapEntryPlanes;
+        this.eastMapEntryPlanes = eastMapEntryPlanes;
+        this.southMapEntryPlanes = southMapEntryPlanes;
+        this.westMapEntryPlanes = westMapEntryPlanes;
+        this.m_Filler = m_Filler;
+        
     }
 }

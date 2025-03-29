@@ -13,6 +13,7 @@ namespace StarterAssets
 		public bool jump;
 		public bool sprint;
 		public bool attack1;
+		public bool evade;
 
 		[Header("Movement Settings")]
 		public bool analogMovement;
@@ -49,6 +50,11 @@ namespace StarterAssets
 		{
 			Attack1Input(value.isPressed);
 		}
+
+		public void OnEvade(InputValue value)
+		{
+			EvadeInput(value.isPressed);
+		}
 #endif
 
 
@@ -75,6 +81,11 @@ namespace StarterAssets
 		public void Attack1Input(bool newAttack1State)
 		{
 			attack1 = newAttack1State;
+		}
+
+		public void EvadeInput(bool newEvadeState)
+		{
+			evade = newEvadeState;
 		}
 
 		private void OnApplicationFocus(bool hasFocus)

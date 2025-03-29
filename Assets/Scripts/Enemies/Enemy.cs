@@ -25,6 +25,8 @@ public class Enemy : MonoBehaviour
     bool m_HasHealth;
     bool m_HasWeaponEquipManager;
 
+    [SerializeField] Item lootToDrop;
+
     void Awake()
     {
         m_HasCollider = TryGetComponent(out m_collider);
@@ -37,20 +39,23 @@ public class Enemy : MonoBehaviour
         m_HasWeaponEquipManager = TryGetComponent(out m_wem);
     }
 
-    // Start is called before the first frame update
-    void Start()
+    void OnEnable()
     {
-        
+        // subscribe to events
+        CombatEventManager.OnCharacterDeath += DropLoot;
     }
 
-    // Update is called once per frame
-    void Update()
+    void OnDisable()
     {
-        
+        // unsubscribe to events
+        CombatEventManager.OnCharacterDeath -= DropLoot;
     }
 
-    void OnColliderEnter(Collider other)
+    void DropLoot(Health health)
     {
-        Debug.Log("Collided with " + other.gameObject.name);
+        if (health.gameObject == this.gameObject)
+        {
+            Object.Instantiate(lootToDrop, this.transform.position, this.transform.rotation);
+        }
     }
 }

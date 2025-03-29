@@ -2328,6 +2328,9 @@ MonoBehaviour:
   Gravity: -15
   JumpTimeout: 0.3
   FallTimeout: 0.15
+  DodgeDistance: 1
+  DodgeDuration: 0.2
+  DodgeCooldown: 0.5
   Grounded: 1
   GroundedOffset: -0.14
   GroundedRadius: 0.28
@@ -2373,6 +2376,7 @@ MonoBehaviour:
   jump: 0
   sprint: 0
   attack1: 0
+  evade: 0
   analogMovement: 0
   cursorLocked: 1
   cursorInputForLook: 1

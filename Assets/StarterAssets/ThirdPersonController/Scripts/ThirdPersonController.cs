@@ -1,4 +1,5 @@
 ﻿ using UnityEngine;
+ using System.Collections;
 #if ENABLE_INPUT_SYSTEM 
 using UnityEngine.InputSystem;
 #endif
@@ -45,6 +46,16 @@ namespace StarterAssets
 
         [Tooltip("Time required to pass before entering the fall state. Useful for walking down stairs")]
         public float FallTimeout = 0.15f;
+
+        [Space(10)]
+        [Tooltip("The distance the player can evade")]
+        public float DodgeDistance = 5f;
+
+        [Tooltip("The length of time the player's evade takes")]
+        public float DodgeDuration = 0.2f;
+
+        [Tooltip("The length of time the player has to wait between evades")]
+        public float DodgeCooldown = 1f;
 
         [Header("Player Grounded")]
         [Tooltip("If the character is grounded or not. Not part of the CharacterController built in grounded check")]
@@ -96,6 +107,9 @@ namespace StarterAssets
         private int _currentComboHits = 0;
         private float _comboTimer = 0f;
 
+        // dodge logic variables
+        private bool _canDodge = true;
+
         // animation IDs
         private int _animIDSpeed;
         private int _animIDGrounded;
@@ -106,6 +120,7 @@ namespace StarterAssets
         private int _animIDLightAttack1;
         private int _animIDLightAttack2;
         private int _animIDLightAttack3;
+        private int _animIDEvade;
 
 #if ENABLE_INPUT_SYSTEM 
         private PlayerInput _playerInput;
@@ -163,8 +178,6 @@ namespace StarterAssets
 
         private void Update()
         {
-            _hasAnimator = TryGetComponent(out _animator);
-
             // update attack combo timer
             if (_currentComboHits > 0)
             {
@@ -181,6 +194,7 @@ namespace StarterAssets
             GroundedCheck();
             Move();
             Attack();
+            Evade();
         }
 
         private void LateUpdate()
@@ -199,6 +213,7 @@ namespace StarterAssets
             _animIDLightAttack1 = Animator.StringToHash("LightAttack1");
             _animIDLightAttack2 = Animator.StringToHash("LightAttack2");
             _animIDLightAttack3 = Animator.StringToHash("LightAttack3");
+            _animIDEvade = Animator.StringToHash("Evade");
         }
 
         private void GroundedCheck()
@@ -482,6 +497,51 @@ namespace StarterAssets
             _currentComboHits = 0;
             _comboTimer = 0f;
             Debug.Log("Combo Reset");
+        }
+
+        void Evade()
+        {
+            if (_input.evade)
+            {
+                if (Grounded && _canDodge)
+                {
+                    StartCoroutine(Dodge());
+                }
+            }
+
+        }
+
+        IEnumerator Dodge()
+        {
+            // update animator if using character
+            if (_hasAnimator)
+            {
+                _animator.ResetTrigger(_animIDEvade);
+                _animator.SetTrigger(_animIDEvade);
+            }
+
+            _canDodge = false;
+
+            // get movement input direction
+            Vector3 dodgeDirection = new Vector3(_input.move.x, 0.0f, _input.move.y).normalized;
+            if (dodgeDirection == Vector3.zero)
+            {
+                dodgeDirection = transform.forward;
+            }
+
+            float elapsed = 0f;
+            float dodgeSpeed = DodgeDistance / DodgeDuration;
+
+            while (elapsed < DodgeDuration)
+            {
+                _controller.Move(dodgeDirection * dodgeSpeed * Time.deltaTime);
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
+
+            yield return new WaitForSeconds(DodgeCooldown);
+            _canDodge = true;
+            _input.evade = false;
         }
     }
 }
