@@ -1349,6 +1349,7 @@ GameObject:
   m_Component:
   - component: {fileID: 445212072}
   - component: {fileID: 445212073}
+  - component: {fileID: 445212074}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -1384,6 +1385,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 8835253431154417236, guid: 4a9500a8ee52e204c968a0413bdbface, type: 3}
+--- !u!114 &445212074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 445212071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc132b6798f4d034783de3178e1ee8ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &453288176 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 490940, guid: 22cff6ed52658074f9dee6629c2859c9, type: 3}
@@ -5508,6 +5521,7 @@ GameObject:
   - component: {fileID: 1923262623}
   - component: {fileID: 1923262625}
   - component: {fileID: 1923262624}
+  - component: {fileID: 1923262626}
   m_Layer: 5
   m_Name: Inventory Panel
   m_TagString: Untagged
@@ -5577,6 +5591,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1923262622}
   m_CullTransparentMesh: 1
+--- !u!114 &1923262626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1923262622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e832d70bd079b5d458ef475ffd7932f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _genericCurrencyText: {fileID: 1209161214}
+  _elfCurrencyText: {fileID: 21051862}
+  _goblinCurrencyText: {fileID: 2144756874}
+  _humanCurrencyText: {fileID: 137561278}
+  _undeadCurrencyText: {fileID: 118540521}
 --- !u!4 &1971061208 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 476768, guid: bd91e4d02d634ce44a0dc9df87b9c8e7, type: 3}

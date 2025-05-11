@@ -6,6 +6,7 @@ public class Health : MonoBehaviour
 {
     [SerializeField] int maxHealth;
     int currentHealth;
+    bool m_canHurt = true;
 
     [SerializeField] AudioClip[] m_HurtNoises;
     [SerializeField] AudioClip[] m_DeathNoises;
@@ -39,6 +40,7 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(int dmg) 
     {
+        if (!m_canHurt) { return; }
         Debug.Log(this.name + " took " + dmg + " damage.");
         
         // check if damage would reduce health to less than 0

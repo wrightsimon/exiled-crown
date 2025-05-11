@@ -3139,6 +3139,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a6e0f9c8834a4048877e4854eeddf35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  lootToDrop: {fileID: 521091093787967594, guid: b2b638109eea423458c42645884dcdb6, type: 3}
 --- !u!136 &-202709987131052137
 CapsuleCollider:
   m_ObjectHideFlags: 0

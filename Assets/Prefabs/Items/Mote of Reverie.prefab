@@ -123,7 +123,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 965f614a3540927428281467c1ea51cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  id: 2
+  id: 1
   itemName: Mote of Reverie
   description: The lingering dreams and wisdom of long-lived beings, carrying echoes
     of their past.
