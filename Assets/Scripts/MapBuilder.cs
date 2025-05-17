@@ -9,7 +9,7 @@ public class MapBuilder : MonoBehaviour
     [SerializeField] int minPlaneNo = 8;
     [SerializeField] int maxPlaneNo = 64;
     int currentPlaneCt = 0;
-    [SerializeField] PlanesSet[] planesSets;
+    //[SerializeField] PlanesSet[] planesSets;
     [SerializeField] GameObject[] exitPlanes;
     GameObject exitPlane;
     [SerializeField] GameObject[] northEntryPlanes;
