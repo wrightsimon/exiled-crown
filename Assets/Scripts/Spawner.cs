@@ -7,7 +7,7 @@ public class Spawner : MonoBehaviour
     [SerializeField] float spawnTime = 10;
     float currentTime;
     [SerializeField] float spawnRadius = 5;
-    [SerializeField] Enemy enemy;
+    Enemy enemy;
     [SerializeField] List<EnemySpawnRate> enemies = new List<EnemySpawnRate>();
     bool shouldSpawnEnemy = true;
 
@@ -41,7 +41,11 @@ public class Spawner : MonoBehaviour
 
     void RandomizeEnemy()
     {
-        int roll = Random.Range(0,100);
+        int maxRate = 0;
+        foreach (EnemySpawnRate enemy in enemies)
+        { maxRate += enemy.GetRate(); }
+
+        int roll = Random.Range(0,maxRate);
         int weightSum = 0;
 
         foreach (EnemySpawnRate enemy in enemies)

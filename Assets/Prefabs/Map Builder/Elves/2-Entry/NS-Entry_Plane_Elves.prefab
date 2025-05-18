@@ -683,7 +683,7 @@ MonoBehaviour:
   isEntrance: 0
   isExit: 0
   spawnerChance: 0.7
-  spawner: {fileID: 4096182148563434545, guid: e671dd9cd945ccb4a932a9bdb62f45b0, type: 3}
+  spawner: {fileID: 4096182148563434545, guid: d7f6a8cfd26f948418a37f77d760e229, type: 3}
 --- !u!1001 &2972626612774111112
 PrefabInstance:
   m_ObjectHideFlags: 0

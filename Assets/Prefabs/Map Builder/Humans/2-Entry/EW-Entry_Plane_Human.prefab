@@ -337,6 +337,55 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &5126134918888543877
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7902890266266162096}
+  - component: {fileID: 4433222454232707839}
+  m_Layer: 0
+  m_Name: Randomized Path
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7902890266266162096
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5126134918888543877}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1842103976350388762}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4433222454232707839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5126134918888543877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27a0641bb878b3246a84d48de0fe8c3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  allowRandomRotation: 0
+  gameObjects:
+  - {fileID: 115148, guid: 972095eb10769f74ba94834ead9a32d0, type: 3}
+  - {fileID: 135682, guid: 6e8a0b408405abd4ca86f649364d3aef, type: 3}
+  - {fileID: 181624, guid: beae74890bd0ead4b921aed797a9c7c9, type: 3}
 --- !u!1 &6369161857288254876
 GameObject:
   m_ObjectHideFlags: 0
@@ -666,6 +715,7 @@ Transform:
   - {fileID: 4032824240267567245}
   - {fileID: 6245666164772434315}
   - {fileID: 2159242913364304481}
+  - {fileID: 7902890266266162096}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &-8765169196848099287
@@ -683,7 +733,7 @@ MonoBehaviour:
   isEntrance: 0
   isExit: 0
   spawnerChance: 0.7
-  spawner: {fileID: 4096182148563434545, guid: e671dd9cd945ccb4a932a9bdb62f45b0, type: 3}
+  spawner: {fileID: 4096182148563434545, guid: 316da742fd2ec1b4abe6c5522090352e, type: 3}
 --- !u!1001 &813963320632700048
 PrefabInstance:
   m_ObjectHideFlags: 0

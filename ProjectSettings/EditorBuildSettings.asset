@@ -9,6 +9,15 @@ EditorBuildSettings:
     path: Assets/Scenes/Hub.unity
     guid: e3f6fda221cc5374d9ae517b7586d21d
   - enabled: 1
+    path: Assets/Scenes/GeneratedLevel_Elves.unity
+    guid: 93f0826fbdd6fca48a6858ca969b72ff
+  - enabled: 1
+    path: Assets/Scenes/GeneratedLevel_Goblin.unity
+    guid: f10d9e9857529ea4abd43a1a68fb68cf
+  - enabled: 1
+    path: Assets/Scenes/GeneratedLevel_Humans.unity
+    guid: 3d3c9ad358f2e8c44815d917f13b4cdd
+  - enabled: 1
     path: Assets/Scenes/GeneratedLevel_Undead.unity
     guid: 6dc126296e4ac4c4caba6c433c6d140f
   m_configObjects:

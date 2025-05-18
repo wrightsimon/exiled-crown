@@ -485,7 +485,7 @@ MonoBehaviour:
   isEntrance: 0
   isExit: 0
   spawnerChance: 0.7
-  spawner: {fileID: 4096182148563434545, guid: e671dd9cd945ccb4a932a9bdb62f45b0, type: 3}
+  spawner: {fileID: 4096182148563434545, guid: 503d14f1b2676494c89fa804507a18a6, type: 3}
 --- !u!1 &7744364440484449589
 GameObject:
   m_ObjectHideFlags: 0

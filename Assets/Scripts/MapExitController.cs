@@ -1,3 +1,4 @@
+using PsychoticLab;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,7 +8,7 @@ public class MapExitController : MonoBehaviour
     {
         if (other.gameObject.tag == "Player")
         {
-            SceneManager.LoadScene("GeneratedLevel_Undead");
+            SceneManager.LoadScene(Random.Range(1,5));
         }
     }
 }
