@@ -121,14 +121,16 @@ namespace StarterAssets
         private int _animIDLightAttack2;
         private int _animIDLightAttack3;
         private int _animIDEvade;
+        private int _animIDInteract;
 
-#if ENABLE_INPUT_SYSTEM 
+#if ENABLE_INPUT_SYSTEM
         private PlayerInput _playerInput;
 #endif
         private Animator _animator;
         private CharacterController _controller;
         private StarterAssetsInputs _input;
         private GameObject _mainCamera;
+        private PlayerInteractionController _interactController;
 
         private const float _threshold = 0.01f;
 
@@ -141,7 +143,7 @@ namespace StarterAssets
 #if ENABLE_INPUT_SYSTEM
                 return _playerInput.currentControlScheme == "KeyboardMouse";
 #else
-				return false;
+                return false;
 #endif
             }
         }
@@ -159,14 +161,15 @@ namespace StarterAssets
         private void Start()
         {
             _cinemachineTargetYaw = CinemachineCameraTarget.transform.rotation.eulerAngles.y;
-            
+
             _hasAnimator = TryGetComponent(out _animator);
             _controller = GetComponent<CharacterController>();
             _input = GetComponent<StarterAssetsInputs>();
-#if ENABLE_INPUT_SYSTEM 
+#if ENABLE_INPUT_SYSTEM
             _playerInput = GetComponent<PlayerInput>();
+            _interactController = GetComponent<PlayerInteractionController>();
 #else
-			Debug.LogError( "Starter Assets package is missing dependencies. Please use Tools/Starter Assets/Reinstall Dependencies to fix it");
+            Debug.LogError("Starter Assets package is missing dependencies. Please use Tools/Starter Assets/Reinstall Dependencies to fix it");
 #endif
 
             AssignAnimationIDs();
@@ -182,7 +185,7 @@ namespace StarterAssets
             if (_currentComboHits > 0)
             {
                 _comboTimer += Time.deltaTime;
-                
+
                 // reset combo if timer runs out
                 if (_comboTimer > _comboWindow)
                 {
@@ -195,6 +198,7 @@ namespace StarterAssets
             Move();
             Attack();
             Evade();
+            Interact();
         }
 
         private void LateUpdate()
@@ -214,6 +218,7 @@ namespace StarterAssets
             _animIDLightAttack2 = Animator.StringToHash("LightAttack2");
             _animIDLightAttack3 = Animator.StringToHash("LightAttack3");
             _animIDEvade = Animator.StringToHash("Evade");
+            _animIDInteract = Animator.StringToHash("Interact");
         }
 
         private void GroundedCheck()
@@ -432,9 +437,9 @@ namespace StarterAssets
 
         private void Attack()
         {
-            if (!_hasAnimator) 
+            if (!_hasAnimator)
             {
-                Debug.Log("Animator component missing. Player cannot Attack"); 
+                Debug.Log("Animator component missing. Player cannot Attack");
                 return;
             }
             // reset triggers
@@ -442,10 +447,10 @@ namespace StarterAssets
             {
                 _animator.ResetTrigger(_animIDAttack1);
             }
-            
+
             if (_input.attack1)
             {
-                
+
                 if (_comboTimer <= _comboWindow)
                 {
                     // if within the combo window, progress combo
@@ -477,7 +482,7 @@ namespace StarterAssets
                         _animator.SetBool(_animIDLightAttack1, false);
                         _animator.SetBool(_animIDLightAttack2, false);
                         _animator.SetBool(_animIDLightAttack3, true);
-                        
+
                         ResetCombo();
                     }
                 }
@@ -542,6 +547,19 @@ namespace StarterAssets
             yield return new WaitForSeconds(DodgeCooldown);
             _canDodge = true;
             _input.evade = false;
+        }
+
+        void Interact()
+        {
+            //Debug.Log("Hello from ThirdPersonController.Interact()");
+            if (_input.interact)
+            {
+                //Debug.Log("_input.interact is true");
+                _interactController.Interact();
+
+                // reset interact bool
+                _input.interact = false;
+            }
         }
     }
 }

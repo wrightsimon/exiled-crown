@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a9d218b3937d224798670e06db5862f, type: 3}
+  m_Name: Harmony Upgrade
+  m_EditorClassIdentifier: 
+  upgradeName: Inner Flow
+  description: Aligns the rhythms of soul and self. Your special/ultimate regenerates
+    faster over time.
+  icon: {fileID: 21300000, guid: 097354689416c1c4e83979d2e2177412, type: 3}
+  currencyType: 2
+  cost: 10
+  targetStat: 8
+  statIncreaseAmount: 2
+  isPassiveEffect: 0
+  passiveEffectID: 
+  isPurchased: 0

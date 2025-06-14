@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a9d218b3937d224798670e06db5862f, type: 3}
+  m_Name: Focus Upgrade
+  m_EditorClassIdentifier: 
+  upgradeName: Mental Anchor
+  description: Steadies the mind against illusions and mental manipulation. Reduces
+    duration of confusion, charm, and hallucination effects.
+  icon: {fileID: 21300000, guid: 767afc818746f564a8c20f976fcf2e9c, type: 3}
+  currencyType: 0
+  cost: 10
+  targetStat: 1
+  statIncreaseAmount: 2
+  isPassiveEffect: 0
+  passiveEffectID: 
+  isPurchased: 0
