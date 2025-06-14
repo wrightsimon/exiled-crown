@@ -13,8 +13,11 @@ MonoBehaviour:
   m_Name: Vigor Upgrade
   m_EditorClassIdentifier: 
   upgradeName: Quickened Step
-  description: Reduces dodge and movement cooldowns, and helps you stand back up
+  description: 'Reduces dodge and movement cooldowns, and helps you stand back up
     faster from heavy hits.
+
+
+    Increases Vigor by 2.'
   icon: {fileID: 21300000, guid: 2ea0a032c4cfbed43af7478d7f740829, type: 3}
   currencyType: 1
   cost: 10

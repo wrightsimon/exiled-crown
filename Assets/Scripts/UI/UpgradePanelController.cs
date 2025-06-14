@@ -15,9 +15,9 @@ public class UpgradePanelController : MonoBehaviour
         upgradePanel.GetComponent<UpgradePanel>().EnablePanel();
     }
 
-    void DisablePanel()
+    public void DisablePanel()
     {
-        upgradePanel.gameObject.SetActive(false);
+        upgradePanel.GetComponent<UpgradePanel>().DisablePanel();
     }
 
     public UpgradePanel GetUpgradePanel()

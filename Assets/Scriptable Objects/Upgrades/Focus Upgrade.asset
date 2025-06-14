@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: Focus Upgrade
   m_EditorClassIdentifier: 
   upgradeName: Mental Anchor
-  description: Steadies the mind against illusions and mental manipulation. Reduces
+  description: 'Steadies the mind against illusions and mental manipulation. Reduces
     duration of confusion, charm, and hallucination effects.
+
+
+    Increases Focus
+    by 2.'
   icon: {fileID: 21300000, guid: 767afc818746f564a8c20f976fcf2e9c, type: 3}
   currencyType: 0
   cost: 10

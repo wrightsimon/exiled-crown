@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   upgradeName: Marrow Strength
   description: "Infused with the strength of the restless dead \u2014 deal greater
-    melee damage."
+    melee damage.\n\nIncreases Might by 2."
   icon: {fileID: 21300000, guid: 177546b28e3d2b945a156ce5b421288d, type: 3}
   currencyType: 1
   cost: 10

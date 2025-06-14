@@ -8,16 +8,16 @@ public class Upgrade : ScriptableObject
 
     [SerializeField] public Sprite icon;
 
-    [SerializeField] enum MoteType { Reverie, Unrest, Resolve, Cunning }
-    [SerializeField] MoteType currencyType;
-    [SerializeField] int cost;
+    [SerializeField] public enum MoteType { Reverie, Unrest, Resolve, Cunning }
+    [SerializeField] public MoteType currencyType;
+    [SerializeField] public int cost;
 
     // Upgrade effects
-    [SerializeField] enum StatTarget { Insight, Focus, Clarity, Might, Fortitude, Vigor, Presence, Conviction, Harmony, None }
-    [SerializeField] StatTarget targetStat;
-    [SerializeField] int statIncreaseAmount;
+    [SerializeField] public enum StatTarget { Insight, Focus, Clarity, Might, Fortitude, Vigor, Presence, Conviction, Harmony, None }
+    [SerializeField] public StatTarget targetStat;
+    [SerializeField] public int statIncreaseAmount;
 
-    [SerializeField] bool isPassiveEffect;
+    [SerializeField] public bool isPassiveEffect;
     [SerializeField] string passiveEffectID; // for effect manager to hook into
 
     [SerializeField] bool isPurchased;

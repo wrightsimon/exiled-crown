@@ -6,14 +6,16 @@ using UnityEngine.EventSystems;
 
 public class UpgradePanel : MonoBehaviour
 {
-    [SerializeField] GameObject buttonPrefab;
+    [SerializeField] UpgradeButton buttonPrefab;
     [SerializeField] GameObject upgradesGrid;
     [SerializeField] TMP_Text upgradeName;
     [SerializeField] TMP_Text upgradeDescription;
+    [SerializeField] TMP_Text upgradeCost;
 
     Animator animator;
 
     EventSystem eventSystem;
+    Upgrade activeUpgrade;
 
     void Awake()
     {
@@ -34,7 +36,12 @@ public class UpgradePanel : MonoBehaviour
     public void EnablePanel()
     {
         animator.SetBool("IsActive", true);
-        eventSystem.SetSelectedGameObject(this.gameObject);
+    }
+
+    public void DisablePanel()
+    {
+        animator.SetBool("IsActive", false);
+        gameObject.SetActive(false);
     }
 
     public void SetupPanel(List<Upgrade> upgrades)
@@ -46,26 +53,49 @@ public class UpgradePanel : MonoBehaviour
             oldbuttons.Add(child.gameObject);
         }
         // then instantiate new buttons
-        List<GameObject> instantiatedButtons = new List<GameObject>();
+        List<UpgradeButton> instantiatedButtons = new List<UpgradeButton>();
         foreach (Upgrade upgrade in upgrades)
         {
             // instantiate a button 
-            GameObject newButton = Instantiate(buttonPrefab, upgradesGrid.transform);
-            newButton.GetComponent<Image>().sprite = upgrade.icon;
-            newButton.name = upgrade.name;
+            UpgradeButton newButton = Instantiate(buttonPrefab, upgradesGrid.transform);
+            newButton.SetupUpgradeButton(upgrade);
             Debug.Log("Adding " + newButton.name + " to list.");
-            instantiatedButtons.Add(newButton.gameObject);
+            instantiatedButtons.Add(newButton);
         }
         Debug.Log("First button should be: " + instantiatedButtons[0].ToString());
+        SetUpgradeInformation(instantiatedButtons[0].GetUpgrade());
 
         // TODO fix this
         // this is causing UpgraderNPC.OnInteract to be called twice
-        //eventSystem.SetSelectedGameObject = instantiatedButtons[0];
+        //eventSystem.SetSelectedGameObject(instantiatedButtons[0]);
 
         // then delete old buttons
         foreach (GameObject go in oldbuttons)
         {
-            //Destroy(go);
+            Destroy(go);
+        }
+    }
+
+    public void SetUpgradeInformation(Upgrade upgrade)
+    {
+        activeUpgrade = upgrade;
+
+        upgradeName.text = activeUpgrade.upgradeName;
+        upgradeDescription.text = activeUpgrade.description;
+        upgradeCost.text = string.Format("Cost: {0} {1}", activeUpgrade.cost, upgrade.currencyType);
+    }
+
+    public void AttemptPurchase()
+    {
+        if (activeUpgrade != null)
+        {
+            InventoryEventManager.UpgradePurchaseAttempted(activeUpgrade);
+            // check if player has enough funds
+            // remove those funds
+            // if upgrade is not passive
+            // add stats to playerstats
+            // if upgrade is passive
+            // work out this logic later
         }
     }
 

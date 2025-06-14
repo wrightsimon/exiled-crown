@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Fortitude Upgrade
   m_EditorClassIdentifier: 
   upgradeName: Endless March
-  description: "Harder to break than bone \u2014 raises health and defense."
+  description: "Harder to break than bone \u2014 raises health and defense.\n\nIncreases
+    Fortitude by 2."
   icon: {fileID: 21300000, guid: 5cee846ff712a6d4c81ad1896c6de9af, type: 3}
   currencyType: 1
   cost: 10

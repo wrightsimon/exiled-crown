@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   upgradeName: Stillness of Thought
   description: "A calm mind shortens the space between thoughts \u2014 reduces all
-    cooldowns."
+    cooldowns.\n\nIncreases Clarity by 2."
   icon: {fileID: 21300000, guid: 88944da0606c1654497c1753b2879997, type: 3}
   currencyType: 0
   cost: 10

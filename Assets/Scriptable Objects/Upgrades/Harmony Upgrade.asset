@@ -13,8 +13,11 @@ MonoBehaviour:
   m_Name: Harmony Upgrade
   m_EditorClassIdentifier: 
   upgradeName: Inner Flow
-  description: Aligns the rhythms of soul and self. Your special/ultimate regenerates
+  description: 'Aligns the rhythms of soul and self. Your special/ultimate regenerates
     faster over time.
+
+
+    Increases Harmony by 2.'
   icon: {fileID: 21300000, guid: 097354689416c1c4e83979d2e2177412, type: 3}
   currencyType: 2
   cost: 10

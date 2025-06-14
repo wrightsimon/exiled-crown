@@ -46,9 +46,10 @@ public class PlayerInteractionController : MonoBehaviour
         {
             currentTime -= Time.deltaTime;
         }
-        else if (currentTime <= 0)
+        else if (currentTime <= 0 && closestInteractable != null)
         {
-            closestInteractable = null;  
+            UIEventManager.InteractionEnded(closestInteractable.GetComponent<Interactable>());
+            closestInteractable = null;
         }
     }
 

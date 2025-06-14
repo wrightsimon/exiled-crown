@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: Conviction Upgrade
   m_EditorClassIdentifier: 
   upgradeName: Unshaken Flame
-  description: Fortifies your spirit against fear, corruption, and stun effects.
+  description: 'Fortifies your spirit against fear, corruption, and stun effects.
+
+
+    Increases
+    Vigor by 2.'
   icon: {fileID: 21300000, guid: 6e3040a897e6fa54ab8be546153ea3eb, type: 3}
   currencyType: 2
   cost: 10

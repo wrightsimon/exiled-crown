@@ -24,11 +24,13 @@ public class PlayerInventoryManager : MonoBehaviour
     void OnEnable()
     {
         InventoryEventManager.OnItemPickup += PickupItem;
+        InventoryEventManager.OnUpgradePurchaseAttempted += AttemptUpgradePurchase;
     }
 
     void OnDisable()
     {
         InventoryEventManager.OnItemPickup -= PickupItem;
+        InventoryEventManager.OnUpgradePurchaseAttempted -= AttemptUpgradePurchase;
     }
 
     void PickupItem(Item item)
@@ -38,6 +40,46 @@ public class PlayerInventoryManager : MonoBehaviour
         else if (item.GetItemID() == 2) { _goblinCurrency+=1; }
         else if (item.GetItemID() == 3) { _humanCurrency+=1; }
         else if (item.GetItemID() == 4) { _undeadCurrency+=1; }
+    }
+
+    void AttemptUpgradePurchase(Upgrade upgrade)
+    {
+        switch (upgrade.currencyType)
+        {
+            case Upgrade.MoteType.Reverie:
+                if (_elfCurrency >= upgrade.cost)
+                {
+                    _elfCurrency -= upgrade.cost;
+                    InventoryEventManager.UpgradePurchased(upgrade);
+                    Debug.Log(string.Format("Spending {0} {1}", upgrade.cost, upgrade.currencyType));
+                } else { Debug.Log("You are too poor."); }
+                break;
+            case Upgrade.MoteType.Unrest:
+                if (_undeadCurrency >= upgrade.cost)
+                {
+                    _undeadCurrency -= upgrade.cost;
+                    InventoryEventManager.UpgradePurchased(upgrade);
+                    Debug.Log(string.Format("Spending {0} {1}", upgrade.cost, upgrade.currencyType));
+                } else { Debug.Log("You are too poor."); }
+                break;
+            case Upgrade.MoteType.Resolve:
+                if (_humanCurrency >= upgrade.cost)
+                {
+                    _humanCurrency -= upgrade.cost;
+                    InventoryEventManager.UpgradePurchased(upgrade);
+                    Debug.Log(string.Format("Spending {0} {1}", upgrade.cost, upgrade.currencyType));
+                } else { Debug.Log("You are too poor."); }
+                break;
+            case Upgrade.MoteType.Cunning:
+                if (_goblinCurrency >= upgrade.cost)
+                {
+                    _goblinCurrency -= upgrade.cost;
+                    InventoryEventManager.UpgradePurchased(upgrade);
+                    Debug.Log(string.Format("Spending {0} {1}", upgrade.cost, upgrade.currencyType));
+                } else { Debug.Log("You are too poor."); }
+                break;
+        }
+
     }
 
     public int GetGenericCurrency() { return _genericCurrency; }

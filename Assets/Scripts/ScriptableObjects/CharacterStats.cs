@@ -9,9 +9,9 @@ public class CharacterStats : ScriptableObject
     [SerializeField] Statistic focus = new Statistic("Focus", "Longevity of Mind", 10);
     [SerializeField] Statistic clarity = new Statistic("Clarity", "Recovery of Mind", 10);
     */
-    [SerializeField] int insight;
-    [SerializeField] int focus;
-    [SerializeField] int clarity;
+    [SerializeField] public int insight;
+    [SerializeField] public int focus;
+    [SerializeField] public int clarity;
     
 
     [Header("Body")]
@@ -20,9 +20,9 @@ public class CharacterStats : ScriptableObject
     [SerializeField] Statistic fortitude = new Statistic("Fortitude", "Longevity of Body", 10);
     [SerializeField] Statistic vigor = new Statistic("Vigor", "Recovery of Body", 10);
     */
-    [SerializeField] int might;
-    [SerializeField] int fortitude;
-    [SerializeField] int vigor;
+    [SerializeField] public int might;
+    [SerializeField] public int fortitude;
+    [SerializeField] public int vigor;
     
 
     [Header("Soul")]
@@ -31,9 +31,9 @@ public class CharacterStats : ScriptableObject
     [SerializeField] Statistic conviction = new Statistic("Conviction", "Longevity of Soul", 10);
     [SerializeField] Statistic harmony = new Statistic("Harmony", "Recovery of Soul", 10);
     */
-    [SerializeField] int presence;
-    [SerializeField] int conviction;
-    [SerializeField] int harmony;
+    [SerializeField] public int presence;
+    [SerializeField] public int conviction;
+    [SerializeField] public int harmony;
     
 }
 
