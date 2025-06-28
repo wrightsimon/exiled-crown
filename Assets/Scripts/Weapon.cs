@@ -6,6 +6,7 @@ public class Weapon : MonoBehaviour
 {
     [SerializeField] int dmgMin = 8;
     [SerializeField] int dmgMax = 12;
+    [SerializeField] float mightModifier = 0.1f;
     [SerializeField] WeaponType weaponType;
 
     public void ActivateCollider()
@@ -36,7 +37,8 @@ public class Weapon : MonoBehaviour
 
     void InflictDamage(Health enemy)
     {
-        int dmg = Random.Range(dmgMin, dmgMax);
+        CharacterStats characterStats = GetComponent<CharacterStatManager>().characterStats;
+        int dmg = (int)Mathf.Floor(Random.Range(dmgMin, dmgMax) * mightModifier * characterStats.might);
         
         enemy.TakeDamage(dmg);
     }

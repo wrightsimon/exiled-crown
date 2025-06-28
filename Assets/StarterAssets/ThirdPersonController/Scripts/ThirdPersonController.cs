@@ -54,8 +54,9 @@ namespace StarterAssets
         [Tooltip("The length of time the player's evade takes")]
         public float DodgeDuration = 0.2f;
 
-        [Tooltip("The length of time the player has to wait between evades")]
+        [Tooltip("The length of time the player has to wait between evades before vigor modifier")]
         public float DodgeCooldown = 1f;
+        public float vigorDodgeModifier = 0.1f;
 
         [Header("Player Grounded")]
         [Tooltip("If the character is grounded or not. Not part of the CharacterController built in grounded check")]
@@ -98,6 +99,12 @@ namespace StarterAssets
         private float _verticalVelocity;
         private float _terminalVelocity = 53.0f;
 
+        // character stats
+        private CharacterStats characterStats;
+
+        // player secret skill manager
+        private PlayerSecretSkillManager playerSecretSkillManager;
+
         // timeout deltatime
         private float _jumpTimeoutDelta;
         private float _fallTimeoutDelta;
@@ -120,6 +127,7 @@ namespace StarterAssets
         private int _animIDLightAttack1;
         private int _animIDLightAttack2;
         private int _animIDLightAttack3;
+        private int _animIDSecretSkill;
         private int _animIDEvade;
         private int _animIDInteract;
 
@@ -165,6 +173,8 @@ namespace StarterAssets
             _hasAnimator = TryGetComponent(out _animator);
             _controller = GetComponent<CharacterController>();
             _input = GetComponent<StarterAssetsInputs>();
+            characterStats = GetComponent<CharacterStatManager>().characterStats;
+            playerSecretSkillManager = GetComponent<PlayerSecretSkillManager>();
 #if ENABLE_INPUT_SYSTEM
             _playerInput = GetComponent<PlayerInput>();
             _interactController = GetComponent<PlayerInteractionController>();
@@ -173,6 +183,8 @@ namespace StarterAssets
 #endif
 
             AssignAnimationIDs();
+
+            DodgeCooldown = DodgeCooldown * vigorDodgeModifier * characterStats.vigor;
 
             // reset our timeouts on start
             _jumpTimeoutDelta = JumpTimeout;
@@ -197,6 +209,7 @@ namespace StarterAssets
             GroundedCheck();
             Move();
             Attack();
+            ActivateSecretSkill();
             Evade();
             Interact();
         }
@@ -502,6 +515,17 @@ namespace StarterAssets
             _currentComboHits = 0;
             _comboTimer = 0f;
             Debug.Log("Combo Reset");
+        }
+
+        void ActivateSecretSkill()
+        {
+            if (_input.secretSkill)
+            {
+                playerSecretSkillManager.ActivateSecretSkill();
+
+                // reset bools
+                _input.secretSkill = false;
+            }
         }
 
         void Evade()

@@ -15,6 +15,7 @@ namespace StarterAssets
 		public bool attack1;
 		public bool evade;
 		public bool interact;
+		public bool secretSkill;
 
 		[Header("Movement Settings")]
 		public bool analogMovement;
@@ -61,6 +62,10 @@ namespace StarterAssets
 		{
 			InteractInput(value.isPressed);
 		}
+		public void OnSecretSkill(InputValue value)
+		{
+			SecretSkillInput(value.isPressed);
+		}
 #endif
 
 
@@ -97,6 +102,11 @@ namespace StarterAssets
 		public void InteractInput(bool newInteractState)
 		{
 			interact = newInteractState;
+		}
+
+		public void SecretSkillInput(bool newSecretSkillState)
+		{
+			secretSkill = newSecretSkillState;
 		}
 
 		private void OnApplicationFocus(bool hasFocus)

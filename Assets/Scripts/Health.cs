@@ -4,8 +4,10 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
-    [SerializeField] int maxHealth;
-    int currentHealth;
+    [SerializeField] float maxHealth;
+    [SerializeField] float fortitudeHealthModifier = 0.1f;
+    [SerializeField] float fortitudeDamageReductionModifier = 0.1f;
+    float currentHealth;
     bool m_canHurt = true;
 
     [SerializeField] AudioClip[] m_HurtNoises;
@@ -22,10 +24,16 @@ public class Health : MonoBehaviour
     private Animator _animator;
     private bool _hasAnimator;
 
+    // saved external components
+    CharacterStats characterStats;
+
     // Start is called before the first frame update
     void Start()
     {
         _hasAnimator = TryGetComponent(out _animator);
+        characterStats = GetComponent<CharacterStatManager>().characterStats;
+
+        InitializeMaxHealth();
 
         currentHealth = maxHealth;
 
@@ -38,10 +46,13 @@ public class Health : MonoBehaviour
         _animIDDead = Animator.StringToHash(m_DeadAnimationString);
     }
 
-    public void TakeDamage(int dmg) 
+    public void TakeDamage(float dmg) 
     {
         if (!m_canHurt) { return; }
         Debug.Log(this.name + " took " + dmg + " damage.");
+
+        // adjust the damage taken based on character's fortitude
+        dmg = dmg - fortitudeDamageReductionModifier * characterStats.fortitude;
         
         // check if damage would reduce health to less than 0
         // if so, reduce to 0
@@ -49,7 +60,9 @@ public class Health : MonoBehaviour
         if (currentHealth - dmg <= 0)
         {
             currentHealth = 0;
-        } else {
+        }
+        else
+        {
             currentHealth -= dmg;
         }
 
@@ -100,12 +113,17 @@ public class Health : MonoBehaviour
         AudioSource.PlayClipAtPoint(SFXList[clip], transform.position);
     }
 
-    public int GetMaxHealth()
+    void InitializeMaxHealth()
+    {
+        maxHealth = maxHealth * fortitudeHealthModifier * characterStats.fortitude;
+    }
+
+    public float GetMaxHealth()
     {
         return maxHealth;
     }
 
-    public int GetCurrentHealth()
+    public float GetCurrentHealth()
     {
         return currentHealth;
     }

@@ -12,7 +12,7 @@ public class CharacterStats : ScriptableObject
     [SerializeField] public int insight;
     [SerializeField] public int focus;
     [SerializeField] public int clarity;
-    
+
 
     [Header("Body")]
     /*
@@ -23,7 +23,7 @@ public class CharacterStats : ScriptableObject
     [SerializeField] public int might;
     [SerializeField] public int fortitude;
     [SerializeField] public int vigor;
-    
+
 
     [Header("Soul")]
     /*
@@ -34,7 +34,33 @@ public class CharacterStats : ScriptableObject
     [SerializeField] public int presence;
     [SerializeField] public int conviction;
     [SerializeField] public int harmony;
-    
+
+
+    public CharacterStats(int insight, int focus, int clarity, int might, int fortitude, int vigor, int presence, int conviction, int harmony)
+    {
+        this.insight = insight;
+        this.focus = focus;
+        this.clarity = clarity;
+        this.might = might;
+        this.fortitude = fortitude;
+        this.vigor = vigor;
+        this.presence = presence;
+        this.conviction = conviction;
+        this.harmony = harmony;
+    }
+
+    public CharacterStats(CharacterStats characterStats)
+    {
+        this.insight = characterStats.insight;
+        this.focus = characterStats.focus;
+        this.clarity = characterStats.clarity;
+        this.might = characterStats.might;
+        this.fortitude = characterStats.fortitude;
+        this.vigor = characterStats.vigor;
+        this.presence = characterStats.presence;
+        this.conviction = characterStats.conviction;
+        this.harmony = characterStats.harmony;
+    }
 }
 
 [System.Serializable]

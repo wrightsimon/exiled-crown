@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 622b28c2d6bd0784ca43b5e2f0eb085b, type: 3}
+  m_Name: Best Day Ever!
+  m_EditorClassIdentifier: 
+  skillName: Best Day Ever!
+  description: Increase all stats by 10.
+  cost: 0
+  cooldown: 5
+  duration: 2
+  skillAnimation: {fileID: -203655887218126122, guid: 62ebdf44674e23341b9f68a17219bc65, type: 3}
+  animationHash: 297188889
+  onCooldown: 0
+  insightIncreaseAmount: 10
+  focusIncreaseAmount: 10
+  clarityIncreaseAmount: 10
+  mightIncreaseAmount: 10
+  fortitudeIncreaseAmount: 10
+  vigorIncreaseAmount: 10
+  presenceIncreaseAmount: 10
+  convictionIncreaseAmount: 10
+  harmonyIncreaseAmount: 10

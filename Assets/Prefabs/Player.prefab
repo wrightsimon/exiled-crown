@@ -2256,6 +2256,7 @@ GameObject:
   - component: {fileID: 2237710045158284854}
   - component: {fileID: 2666975207388836653}
   - component: {fileID: 2309508999722679797}
+  - component: {fileID: -2962842748058560408}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -2365,6 +2366,7 @@ MonoBehaviour:
   DodgeDistance: 1
   DodgeDuration: 0.2
   DodgeCooldown: 0.5
+  vigorDodgeModifier: 0.1
   Grounded: 1
   GroundedOffset: -0.14
   GroundedRadius: 0.28
@@ -2412,6 +2414,7 @@ MonoBehaviour:
   attack1: 0
   evade: 0
   interact: 0
+  secretSkill: 0
   analogMovement: 0
   cursorLocked: 1
   cursorInputForLook: 1
@@ -2542,6 +2545,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
+  fortitudeHealthModifier: 0.1
+  fortitudeDamageReductionModifier: 0.1
   m_HurtNoises:
   - {fileID: 8300000, guid: d97be5a8675c3184f98533c164f1834e, type: 3}
   - {fileID: 8300000, guid: 6903cb151131a814190ffe3af1a74b1e, type: 3}
@@ -2583,6 +2588,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterStats: {fileID: 11400000, guid: 484eb52ca6cf5434c89c7e32bf9387b0, type: 2}
+--- !u!114 &-2962842748058560408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8835253431154417236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 376eea120cd75004084033cbc659ee92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  secretSkills:
+  - {fileID: 11400000, guid: 9c0010e592432864e991f0f04b22d2c7, type: 2}
+  - {fileID: 11400000, guid: 30fa88f1572e69846ba3c19b63e3912e, type: 2}
+  presencePowerModifier: 0.1
+  convictionDurationModifier: 0.1
+  harmonyCooldownModifier: 0.1
 --- !u!1 &8841047182191950139
 GameObject:
   m_ObjectHideFlags: 0
