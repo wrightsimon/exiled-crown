@@ -7,7 +7,10 @@ public class Weapon : MonoBehaviour
     [SerializeField] int dmgMin = 8;
     [SerializeField] int dmgMax = 12;
     [SerializeField] float mightModifier = 0.1f;
+    [SerializeField] float knockbackStrength = 1.0f;
     [SerializeField] WeaponType weaponType;
+
+    int characterMight;
 
     public void ActivateCollider()
     {
@@ -17,7 +20,7 @@ public class Weapon : MonoBehaviour
             GetComponent<Collider>().enabled = true;
         }
     }
-    
+
     public void DeactivateCollider()
     {
         if (GetComponent<Collider>() != null)
@@ -29,23 +32,34 @@ public class Weapon : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.GetComponent<Health>()) 
+        if (other.GetComponent<Health>())
         {
             //Debug.Log(name + " hit " + other.name);
-            InflictDamage(other.GetComponent<Health>());}
+            InflictDamage(other.GetComponent<Health>());
+            ApplyKnockback(other.GetComponent<Rigidbody>());
+        }
     }
 
     void InflictDamage(Health enemy)
     {
-        CharacterStats characterStats = GetComponent<CharacterStatManager>().characterStats;
-        int dmg = (int)Mathf.Floor(Random.Range(dmgMin, dmgMax) * mightModifier * characterStats.might);
-        
+        int dmg = (int)Mathf.Floor(Random.Range(dmgMin, dmgMax) * mightModifier * characterMight);
+
         enemy.TakeDamage(dmg);
+    }
+
+    void ApplyKnockback(Rigidbody enemy)
+    {
+        enemy.AddForce(transform.forward * -1 * knockbackStrength, ForceMode.Impulse);
     }
 
     public int GetWeaponType()
     {
         return (int)weaponType;
+    }
+
+    public void SetCharacterMight(int might)
+    {
+        characterMight = might;
     }
 }
 

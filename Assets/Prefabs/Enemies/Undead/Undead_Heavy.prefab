@@ -3041,6 +3041,7 @@ GameObject:
   - component: {fileID: 2533693904832565317}
   - component: {fileID: -1706953921706114610}
   - component: {fileID: 8080910092229611096}
+  - component: {fileID: -4337292828666151420}
   m_Layer: 0
   m_Name: Undead_Heavy
   m_TagString: Untagged
@@ -3297,6 +3298,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 30
+  fortitudeHealthModifier: 0.1
+  fortitudeDamageReductionModifier: 0.1
   m_HurtNoises:
   - {fileID: 8300000, guid: 5cb852d2cf078504db5b9aa6512998ef, type: 3}
   - {fileID: 8300000, guid: 9366111353263ea438e1c66d5575d136, type: 3}
@@ -3326,6 +3329,19 @@ MonoBehaviour:
   m_MainHandSocket: {fileID: 3957253089308634825}
   m_OffHandSocket: {fileID: 538172743313465822}
   m_Weapon: {fileID: -7007599661332963576, guid: 7cc2c705778df98499d26f50835816d6, type: 3}
+--- !u!114 &-4337292828666151420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 148108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c4560a478ab9041be41fdf0cf2f3bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterStats: {fileID: 11400000, guid: 052966d6a4bf7104dbcf93ca130cb31d, type: 2}
 --- !u!1 &148512
 GameObject:
   m_ObjectHideFlags: 0

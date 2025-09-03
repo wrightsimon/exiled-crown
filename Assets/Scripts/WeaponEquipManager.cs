@@ -9,20 +9,27 @@ public class WeaponEquipManager : MonoBehaviour
 
     // required component refs
     Animator m_Animator;
+    CharacterStatManager characterStatManager;
 
     // required component bools
     bool m_HasAnimator;
+    bool hasStats;
 
     void Awake()
     {
-        ConnectWeaponsToSockets();
-
         m_HasAnimator = TryGetComponent(out m_Animator);
         if (m_HasAnimator)
         {
             //Debug.Log("Setting up weapon type for " + name);
             m_Animator.SetInteger("MeleeType_int", m_Weapon.GetWeaponType());
         }
+
+        if (TryGetComponent(out characterStatManager))
+        {
+            Debug.Log("Connected " + characterStatManager.characterStats + " to " + name);
+        }
+        
+        ConnectWeaponsToSockets();
     }
 
     void ConnectWeaponsToSockets() 
@@ -30,6 +37,7 @@ public class WeaponEquipManager : MonoBehaviour
         if (m_Weapon)
         {
             instantiatedWeapon = Instantiate(m_Weapon, m_MainHandSocket.transform.position, m_MainHandSocket.transform.rotation, m_MainHandSocket);
+            instantiatedWeapon.SetCharacterMight(characterStatManager.characterStats.might);
         }
     }
 

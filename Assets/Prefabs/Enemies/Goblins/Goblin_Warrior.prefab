@@ -3225,6 +3225,7 @@ GameObject:
   - component: {fileID: 8487544044108996434}
   - component: {fileID: 2712449717823846954}
   - component: {fileID: 1625663828416150255}
+  - component: {fileID: -7656734340754682433}
   m_Layer: 0
   m_Name: Goblin_Warrior
   m_TagString: Untagged
@@ -3463,6 +3464,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 40
+  fortitudeHealthModifier: 0.1
+  fortitudeDamageReductionModifier: 0.1
   m_HurtNoises: []
   m_DeathNoises: []
   m_HurtAnimationString: 
@@ -3482,6 +3485,19 @@ MonoBehaviour:
   m_MainHandSocket: {fileID: 5945205114201391588}
   m_OffHandSocket: {fileID: 402545899177782534}
   m_Weapon: {fileID: 8205373439643356495, guid: 50a1bf4ff85819e4f9ce3ff9798b416b, type: 3}
+--- !u!114 &-7656734340754682433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5343249368211933072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c4560a478ab9041be41fdf0cf2f3bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterStats: {fileID: 11400000, guid: 8837cf24803f16f44b42a7e6f48a1ea2, type: 2}
 --- !u!1 &5494784526510953304
 GameObject:
   m_ObjectHideFlags: 0

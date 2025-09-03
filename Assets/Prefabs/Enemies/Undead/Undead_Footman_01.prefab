@@ -1136,6 +1136,7 @@ GameObject:
   - component: {fileID: 6192385089148104177}
   - component: {fileID: 5870867967381095331}
   - component: {fileID: 6660185914007878409}
+  - component: {fileID: 3893389347148583902}
   m_Layer: 0
   m_Name: Undead_Footman_01
   m_TagString: Untagged
@@ -1392,6 +1393,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 25
+  fortitudeHealthModifier: 0.1
+  fortitudeDamageReductionModifier: 0.1
   m_HurtNoises:
   - {fileID: 8300000, guid: 5cb852d2cf078504db5b9aa6512998ef, type: 3}
   - {fileID: 8300000, guid: 9366111353263ea438e1c66d5575d136, type: 3}
@@ -1421,6 +1424,19 @@ MonoBehaviour:
   m_MainHandSocket: {fileID: 6128767376476553395}
   m_OffHandSocket: {fileID: 3757913578481762183}
   m_Weapon: {fileID: 3718456511667849105, guid: 45f0cac8f76d6144dbdab212323b5a08, type: 3}
+--- !u!114 &3893389347148583902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 121166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c4560a478ab9041be41fdf0cf2f3bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterStats: {fileID: 11400000, guid: 6fce99a9525ae4e4d8d1863012556edd, type: 2}
 --- !u!1 &123560
 GameObject:
   m_ObjectHideFlags: 0

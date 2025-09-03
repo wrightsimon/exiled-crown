@@ -665,6 +665,7 @@ GameObject:
   - component: {fileID: 873529706851112731}
   - component: {fileID: 6227397450347525921}
   - component: {fileID: 5800204318575101507}
+  - component: {fileID: 8240686424450012965}
   m_Layer: 0
   m_Name: Goblin_King
   m_TagString: Untagged
@@ -893,6 +894,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 0
+  fortitudeHealthModifier: 0.1
+  fortitudeDamageReductionModifier: 0.1
   m_HurtNoises: []
   m_DeathNoises: []
   m_HurtAnimationString: 
@@ -912,6 +915,19 @@ MonoBehaviour:
   m_MainHandSocket: {fileID: 0}
   m_OffHandSocket: {fileID: 0}
   m_Weapon: {fileID: 0}
+--- !u!114 &8240686424450012965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 959521405595887589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c4560a478ab9041be41fdf0cf2f3bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterStats: {fileID: 11400000, guid: 6e29882eaf301b645804ce683676d58d, type: 2}
 --- !u!1 &1082309782698033218
 GameObject:
   m_ObjectHideFlags: 0

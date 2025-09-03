@@ -10,6 +10,7 @@ public class PlayerEquippedManager : MonoBehaviour
     [SerializeField] GameObject _shield;
 
     private Animator _animator;
+    private CharacterStatManager characterStatManager;
     private bool _hasAnimator;
 
     Weapon instantiatedWeapon;
@@ -25,6 +26,11 @@ public class PlayerEquippedManager : MonoBehaviour
             
         }
 
+        if (TryGetComponent(out characterStatManager))
+        {
+            Debug.Log("Connected " + characterStatManager.characterStats + " to " + name);
+        }
+
         ConnectWeaponsToSockets();
     }
 
@@ -33,6 +39,7 @@ public class PlayerEquippedManager : MonoBehaviour
         if (_weapon)
         {
             instantiatedWeapon = Object.Instantiate(_weapon, _mainHandSocket);
+            instantiatedWeapon.SetCharacterMight(characterStatManager.characterStats.might);
 
             // if the weapon is Slashing (Sword and Shield)
             // instantiate the off-hand

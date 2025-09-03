@@ -3042,6 +3042,7 @@ GameObject:
   - component: {fileID: 5537406867432011498}
   - component: {fileID: -4947451014879879381}
   - component: {fileID: 1855165936929041838}
+  - component: {fileID: -7434657519764859122}
   m_Layer: 0
   m_Name: Undead_Rogue
   m_TagString: Untagged
@@ -3316,6 +3317,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 20
+  fortitudeHealthModifier: 0.1
+  fortitudeDamageReductionModifier: 0.1
   m_HurtNoises:
   - {fileID: 8300000, guid: 5cb852d2cf078504db5b9aa6512998ef, type: 3}
   - {fileID: 8300000, guid: 9366111353263ea438e1c66d5575d136, type: 3}
@@ -3345,6 +3348,19 @@ MonoBehaviour:
   m_MainHandSocket: {fileID: 6032167564956271384}
   m_OffHandSocket: {fileID: 4905124856737448275}
   m_Weapon: {fileID: 6130166493960192321, guid: 8befa4dc10951074faf5d305466779ed, type: 3}
+--- !u!114 &-7434657519764859122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 156564}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c4560a478ab9041be41fdf0cf2f3bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterStats: {fileID: 11400000, guid: 1f5d4c918be9d6d4aade4318840c43d4, type: 2}
 --- !u!1 &157316
 GameObject:
   m_ObjectHideFlags: 0

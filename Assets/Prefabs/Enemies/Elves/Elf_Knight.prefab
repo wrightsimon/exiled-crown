@@ -5386,6 +5386,7 @@ GameObject:
   - component: {fileID: 5931635584668886556}
   - component: {fileID: 3901244855812930421}
   - component: {fileID: 990148397163761813}
+  - component: {fileID: 8143509018479963222}
   m_Layer: 0
   m_Name: Elf_Knight
   m_TagString: Untagged
@@ -5642,6 +5643,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 40
+  fortitudeHealthModifier: 0.1
+  fortitudeDamageReductionModifier: 0.1
   m_HurtNoises: []
   m_DeathNoises: []
   m_HurtAnimationString: 
@@ -5661,6 +5664,19 @@ MonoBehaviour:
   m_MainHandSocket: {fileID: 684977342493829990}
   m_OffHandSocket: {fileID: 6300515585330256130}
   m_Weapon: {fileID: 7513459314140252858, guid: 115fbd5f40537bd4da689935eec97402, type: 3}
+--- !u!114 &8143509018479963222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9187231292469882308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c4560a478ab9041be41fdf0cf2f3bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterStats: {fileID: 11400000, guid: 61b63745a55be2a4aae01c90b4d1edeb, type: 2}
 --- !u!1 &9199099965366950642
 GameObject:
   m_ObjectHideFlags: 0

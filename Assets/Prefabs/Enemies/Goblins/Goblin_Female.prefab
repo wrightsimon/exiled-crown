@@ -2278,6 +2278,7 @@ GameObject:
   - component: {fileID: 8132542884488941472}
   - component: {fileID: 3709565039939313146}
   - component: {fileID: 8667055445375218854}
+  - component: {fileID: 3485857428555102539}
   m_Layer: 0
   m_Name: Goblin_Female
   m_TagString: Untagged
@@ -2507,6 +2508,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 0
+  fortitudeHealthModifier: 0.1
+  fortitudeDamageReductionModifier: 0.1
   m_HurtNoises: []
   m_DeathNoises: []
   m_HurtAnimationString: 
@@ -2526,6 +2529,19 @@ MonoBehaviour:
   m_MainHandSocket: {fileID: 0}
   m_OffHandSocket: {fileID: 0}
   m_Weapon: {fileID: 0}
+--- !u!114 &3485857428555102539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4007287749555799777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c4560a478ab9041be41fdf0cf2f3bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterStats: {fileID: 11400000, guid: 9c067e837b4538e4b92ea2880f319028, type: 2}
 --- !u!1 &4035561228465376894
 GameObject:
   m_ObjectHideFlags: 0

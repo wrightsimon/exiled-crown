@@ -2791,6 +2791,7 @@ GameObject:
   - component: {fileID: 5603940730448082386}
   - component: {fileID: 1841445369637015643}
   - component: {fileID: 5634805118352238743}
+  - component: {fileID: 1359221820301854246}
   m_Layer: 0
   m_Name: Goblin_Hunter
   m_TagString: Untagged
@@ -3029,6 +3030,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 40
+  fortitudeHealthModifier: 0.1
+  fortitudeDamageReductionModifier: 0.1
   m_HurtNoises: []
   m_DeathNoises: []
   m_HurtAnimationString: 
@@ -3048,6 +3051,19 @@ MonoBehaviour:
   m_MainHandSocket: {fileID: 5919630910031602992}
   m_OffHandSocket: {fileID: 6766103742578993830}
   m_Weapon: {fileID: 1033586209686792779, guid: f071587ab23ae9a4f8862fb1c2a8cee0, type: 3}
+--- !u!114 &1359221820301854246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5095990841286507265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c4560a478ab9041be41fdf0cf2f3bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterStats: {fileID: 11400000, guid: 14326dc31c7c9aa44a439936cf129904, type: 2}
 --- !u!1 &5119876938420366494
 GameObject:
   m_ObjectHideFlags: 0

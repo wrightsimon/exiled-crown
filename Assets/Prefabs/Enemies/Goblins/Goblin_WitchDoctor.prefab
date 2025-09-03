@@ -4772,6 +4772,7 @@ GameObject:
   - component: {fileID: 1936669213009903912}
   - component: {fileID: 419301712109324077}
   - component: {fileID: 1907188988764097888}
+  - component: {fileID: -1213815381710962636}
   m_Layer: 0
   m_Name: Goblin_WitchDoctor
   m_TagString: Untagged
@@ -5001,6 +5002,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 0
+  fortitudeHealthModifier: 0.1
+  fortitudeDamageReductionModifier: 0.1
   m_HurtNoises: []
   m_DeathNoises: []
   m_HurtAnimationString: 
@@ -5020,6 +5023,19 @@ MonoBehaviour:
   m_MainHandSocket: {fileID: 0}
   m_OffHandSocket: {fileID: 0}
   m_Weapon: {fileID: 0}
+--- !u!114 &-1213815381710962636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8341707063217975158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c4560a478ab9041be41fdf0cf2f3bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterStats: {fileID: 11400000, guid: 7c6ebe9bb52511348bb316df7edd6725, type: 2}
 --- !u!1 &8358993324633913146
 GameObject:
   m_ObjectHideFlags: 0

@@ -710,6 +710,7 @@ GameObject:
   - component: {fileID: 4270658474163191819}
   - component: {fileID: 6797180834765166592}
   - component: {fileID: -5267540959142306939}
+  - component: {fileID: -5662314294939830338}
   m_Layer: 0
   m_Name: Skeleton
   m_TagString: Enemy
@@ -966,6 +967,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 20
+  fortitudeHealthModifier: 0.1
+  fortitudeDamageReductionModifier: 0.1
   m_HurtNoises:
   - {fileID: 8300000, guid: 5cb852d2cf078504db5b9aa6512998ef, type: 3}
   - {fileID: 8300000, guid: 9366111353263ea438e1c66d5575d136, type: 3}
@@ -995,6 +998,19 @@ MonoBehaviour:
   m_MainHandSocket: {fileID: 5695034204733346655}
   m_OffHandSocket: {fileID: 3704023697682571468}
   m_Weapon: {fileID: 4653799433948011467, guid: 234e7a8e5677b6948bc20edd3787f802, type: 3}
+--- !u!114 &-5662314294939830338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1232509123612406483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c4560a478ab9041be41fdf0cf2f3bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterStats: {fileID: 11400000, guid: 9c067e837b4538e4b92ea2880f319028, type: 2}
 --- !u!1 &1432790990511416557
 GameObject:
   m_ObjectHideFlags: 0

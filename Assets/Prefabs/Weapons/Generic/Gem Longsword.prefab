@@ -134,6 +134,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dmgMin: 8
   dmgMax: 12
+  mightModifier: 0.1
+  knockbackStrength: 100
   weaponType: 1
 --- !u!65 &556762975646473679
 BoxCollider:

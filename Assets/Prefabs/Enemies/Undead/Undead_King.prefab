@@ -3923,6 +3923,7 @@ GameObject:
   - component: {fileID: 368793668058973904}
   - component: {fileID: 9057244737542811510}
   - component: {fileID: 623070225072458597}
+  - component: {fileID: 984689885490958550}
   m_Layer: 0
   m_Name: Undead_King
   m_TagString: Untagged
@@ -4192,6 +4193,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
+  fortitudeHealthModifier: 0.1
+  fortitudeDamageReductionModifier: 0.1
   m_HurtNoises: []
   m_DeathNoises: []
   m_HurtAnimationString: 
@@ -4211,6 +4214,19 @@ MonoBehaviour:
   m_MainHandSocket: {fileID: 5818820720925196328}
   m_OffHandSocket: {fileID: 6722375667729661890}
   m_Weapon: {fileID: -7007599661332963576, guid: 7cc2c705778df98499d26f50835816d6, type: 3}
+--- !u!114 &984689885490958550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6736924976409203966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c4560a478ab9041be41fdf0cf2f3bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterStats: {fileID: 11400000, guid: 6bb837ece67986d419ad4587cb2d08e5, type: 2}
 --- !u!1 &6913248992580410192
 GameObject:
   m_ObjectHideFlags: 0

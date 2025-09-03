@@ -4837,6 +4837,7 @@ GameObject:
   - component: {fileID: 2933946515870482725}
   - component: {fileID: 7720954474854734972}
   - component: {fileID: 1391521740691761987}
+  - component: {fileID: -8217738138940139252}
   m_Layer: 0
   m_Name: Elf_Assassin
   m_TagString: Untagged
@@ -5093,6 +5094,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 40
+  fortitudeHealthModifier: 0.1
+  fortitudeDamageReductionModifier: 0.1
   m_HurtNoises: []
   m_DeathNoises: []
   m_HurtAnimationString: 
@@ -5112,6 +5115,19 @@ MonoBehaviour:
   m_MainHandSocket: {fileID: 8265784856517446064}
   m_OffHandSocket: {fileID: 7595564175905295368}
   m_Weapon: {fileID: 7969813733055462513, guid: 16602265cd28aa44498c13b815a0abb4, type: 3}
+--- !u!114 &-8217738138940139252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7576562353761567040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c4560a478ab9041be41fdf0cf2f3bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterStats: {fileID: 11400000, guid: aa7987eb48d0ed24894a69b6704a6f6c, type: 2}
 --- !u!1 &7799294254892527682
 GameObject:
   m_ObjectHideFlags: 0

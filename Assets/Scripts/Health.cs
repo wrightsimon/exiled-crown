@@ -46,14 +46,14 @@ public class Health : MonoBehaviour
         _animIDDead = Animator.StringToHash(m_DeadAnimationString);
     }
 
-    public void TakeDamage(float dmg) 
+    public void TakeDamage(float dmg)
     {
         if (!m_canHurt) { return; }
         Debug.Log(this.name + " took " + dmg + " damage.");
 
         // adjust the damage taken based on character's fortitude
         dmg = dmg - fortitudeDamageReductionModifier * characterStats.fortitude;
-        
+
         // check if damage would reduce health to less than 0
         // if so, reduce to 0
         // if not, reduce by damage amount.
@@ -127,4 +127,6 @@ public class Health : MonoBehaviour
     {
         return currentHealth;
     }
+    
+    
 }

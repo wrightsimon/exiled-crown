@@ -884,6 +884,7 @@ GameObject:
   - component: {fileID: 7401049307930464169}
   - component: {fileID: 8389487425006686322}
   - component: {fileID: 6891986734982146289}
+  - component: {fileID: 6318841244052109859}
   - component: {fileID: 1202703940325452920}
   m_Layer: 0
   m_Name: Elf_Male
@@ -1141,10 +1142,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 50
+  fortitudeHealthModifier: 0.1
+  fortitudeDamageReductionModifier: 0.1
   m_HurtNoises: []
   m_DeathNoises: []
   m_HurtAnimationString: 
   m_DeadAnimationString: Death_b
+--- !u!114 &6318841244052109859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 862139793715239841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c4560a478ab9041be41fdf0cf2f3bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterStats: {fileID: 11400000, guid: 9c067e837b4538e4b92ea2880f319028, type: 2}
 --- !u!114 &1202703940325452920
 MonoBehaviour:
   m_ObjectHideFlags: 0

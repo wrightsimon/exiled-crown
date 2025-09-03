@@ -2223,6 +2223,7 @@ GameObject:
   - component: {fileID: 2837372794921969986}
   - component: {fileID: 6678914933371377769}
   - component: {fileID: 9051936820281565724}
+  - component: {fileID: -2439166029548648905}
   m_Layer: 0
   m_Name: Goblin_Male
   m_TagString: Untagged
@@ -2461,6 +2462,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 40
+  fortitudeHealthModifier: 0.1
+  fortitudeDamageReductionModifier: 0.1
   m_HurtNoises: []
   m_DeathNoises: []
   m_HurtAnimationString: 
@@ -2480,6 +2483,19 @@ MonoBehaviour:
   m_MainHandSocket: {fileID: 770741545140201796}
   m_OffHandSocket: {fileID: 1439869283390282900}
   m_Weapon: {fileID: -112109098129763832, guid: 7b90deffbc5b9754eb34947020f28ebc, type: 3}
+--- !u!114 &-2439166029548648905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2880267178502555022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c4560a478ab9041be41fdf0cf2f3bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterStats: {fileID: 11400000, guid: 9c067e837b4538e4b92ea2880f319028, type: 2}
 --- !u!1 &3062376250838580131
 GameObject:
   m_ObjectHideFlags: 0
